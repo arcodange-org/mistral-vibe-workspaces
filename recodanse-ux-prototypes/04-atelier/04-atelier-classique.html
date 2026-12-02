@@ -46,7 +46,7 @@
   <video id="vid" playsinline preload="metadata" src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"></video>
   <button class="fab-note" onclick="document.getElementById('ux').classList.add('open')">💡</button>
   <div class="top" id="top">
-    <a class="back" href="02-mes-passages.html">‹</a>
+    <a class="back" href="../02-mes-passages/02-mes-passages.html">‹</a>
     <div class="ttl"><div class="n">Enchufla + tour à droite</div><div class="c">Cours du jeudi · Salsa · 0:48</div></div>
     <button class="btn" id="btnNext" title="Passage suivant">⏭</button>
   </div>
@@ -96,7 +96,7 @@ vid.addEventListener('timeupdate',()=>{if(!vid.duration)return;const p=vid.curre
 tl.addEventListener('click',e=>{const r=tl.getBoundingClientRect();vid.currentTime=(e.clientX-r.left)/r.width*vid.duration;});
 document.getElementById('btnBack10').onclick=()=>vid.currentTime=Math.max(0,vid.currentTime-10);
 document.querySelectorAll('.mk').forEach(m=>m.onclick=()=>{vid.currentTime=+m.dataset.t*vid.duration;vid.play();});
-document.getElementById('btnNext').onclick=()=>location.href='05-atelier-rapide.html';
+document.getElementById('btnNext').onclick=()=>location.href='../04-atelier/05-atelier-rapide.html';
 </script>
 </body>
 </html>

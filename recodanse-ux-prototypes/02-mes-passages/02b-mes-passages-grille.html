@@ -44,16 +44,16 @@
   <button class="fab-note" onclick="document.getElementById('ux').classList.add('open')">💡</button>
   <header>
     <h1>Mes passages</h1>
-    <div class="views"><button onclick="location.href='02-mes-passages.html'">☰</button><button class="on">▦</button></div>
+    <div class="views"><button onclick="location.href='../02-mes-passages/02-mes-passages.html'">☰</button><button class="on">▦</button></div>
   </header>
   <div class="search"><input id="q" placeholder="🔍 Rechercher…" oninput="filtrer()"></div>
   <div class="tagcloud" id="tags"></div>
   <main id="grille"></main>
   <nav>
-    <a href="01-accueil.html"><i>🏠</i>Accueil</a>
+    <a href="../01-accueil/01-accueil.html"><i>🏠</i>Accueil</a>
     <a class="on" href="#"><i>🎞</i>Passages</a>
-    <a href="03-mes-cours-calendrier.html"><i>📅</i>Cours</a>
-    <a href="04-atelier-classique.html"><i>🎬</i>Atelier</a>
+    <a href="../03-mes-cours/03-mes-cours-calendrier.html"><i>📅</i>Cours</a>
+    <a href="../04-atelier/04-atelier-classique.html"><i>🎬</i>Atelier</a>
   </nav>
   <div class="uxnote" id="ux">
     <button class="close" onclick="document.getElementById('ux').classList.remove('open')">✕ Fermer</button>
@@ -81,7 +81,7 @@ function filtrer(){
   const q=document.getElementById('q').value.trim().toLowerCase();
   grille.innerHTML='';
   VIDS.filter(v=>(!actif.size||v.t.some(t=>actif.has(t)))&&(!q||v.n.toLowerCase().includes(q)||v.c.toLowerCase().includes(q)))
-    .forEach(v=>{const c=document.createElement('div');c.className='cell';c.innerHTML=`<div class="th"><span class="dur">${v.d}</span></div><div class="nm">${v.n}</div><div class="cs">${v.c}</div>`;c.onclick=()=>location.href='05-atelier-rapide.html';grille.appendChild(c);});
+    .forEach(v=>{const c=document.createElement('div');c.className='cell';c.innerHTML=`<div class="th"><span class="dur">${v.d}</span></div><div class="nm">${v.n}</div><div class="cs">${v.c}</div>`;c.onclick=()=>location.href='../04-atelier/05-atelier-rapide.html';grille.appendChild(c);});
 }
 filtrer();
 </script>

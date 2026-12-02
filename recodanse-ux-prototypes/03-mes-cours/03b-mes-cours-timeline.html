@@ -41,14 +41,14 @@
   <button class="fab-note" onclick="document.getElementById('ux').classList.add('open')">💡</button>
   <header>
     <h1>Mes cours</h1>
-    <div class="views"><button onclick="location.href='03-mes-cours-calendrier.html'">📅</button><button class="on">🕘</button></div>
+    <div class="views"><button onclick="location.href='../03-mes-cours/03-mes-cours-calendrier.html'">📅</button><button class="on">🕘</button></div>
   </header>
   <main id="tl"></main>
   <nav>
-    <a href="01-accueil.html"><i>🏠</i>Accueil</a>
-    <a href="02-mes-passages.html"><i>🎞</i>Passages</a>
+    <a href="../01-accueil/01-accueil.html"><i>🏠</i>Accueil</a>
+    <a href="../02-mes-passages/02-mes-passages.html"><i>🎞</i>Passages</a>
     <a class="on" href="#"><i>📅</i>Cours</a>
-    <a href="04-atelier-classique.html"><i>🎬</i>Atelier</a>
+    <a href="../04-atelier/04-atelier-classique.html"><i>🎬</i>Atelier</a>
   </nav>
   <div class="uxnote" id="ux">
     <button class="close" onclick="document.getElementById('ux').classList.remove('open')">✕ Fermer</button>
@@ -65,7 +65,7 @@ const EV=[
  {d:'Sam 16 · 10h00',t:'Atelier libre',m:'Chez soi',n:1},
  {d:'Jeu 6 · 19h00',t:'Salsa niveau 2',m:'Studio A · avec Marco',n:5}
 ];
-document.getElementById('tl').innerHTML=EV.map(e=>`<div class="ev"><div class="date">${e.d}</div><div class="card" onclick="location.href='05-atelier-rapide.html'"><div class="t">${e.t}</div><div class="meta">📍 ${e.m}</div><span class="nb">▶ ${e.n} vidéo${e.n>1?'s':''} à réviser</span></div></div>`).join('');
+document.getElementById('tl').innerHTML=EV.map(e=>`<div class="ev"><div class="date">${e.d}</div><div class="card" onclick="location.href='../04-atelier/05-atelier-rapide.html'"><div class="t">${e.t}</div><div class="meta">📍 ${e.m}</div><span class="nb">▶ ${e.n} vidéo${e.n>1?'s':''} à réviser</span></div></div>`).join('');
 </script>
 </body>
 </html>

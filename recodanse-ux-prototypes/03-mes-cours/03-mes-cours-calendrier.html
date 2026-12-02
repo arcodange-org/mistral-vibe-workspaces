@@ -53,10 +53,10 @@
   <div class="week" id="week"></div>
   <main id="main"></main>
   <nav>
-    <a href="01-accueil.html"><i>🏠</i>Accueil</a>
-    <a href="02-mes-passages.html"><i>🎞</i>Passages</a>
+    <a href="../01-accueil/01-accueil.html"><i>🏠</i>Accueil</a>
+    <a href="../02-mes-passages/02-mes-passages.html"><i>🎞</i>Passages</a>
     <a class="on" href="#"><i>📅</i>Cours</a>
-    <a href="04-atelier-classique.html"><i>🎬</i>Atelier</a>
+    <a href="../04-atelier/04-atelier-classique.html"><i>🎬</i>Atelier</a>
   </nav>
 
   <div class="uxnote" id="ux">
@@ -99,7 +99,7 @@ function renderMain(){
   if(!c||!c.v){main.innerHTML=`<div class="empty">Aucun cours ${sel.toLowerCase()}.<br>Importe la vidéo de ta prochaine séance 📹</div>`;return;}
   main.innerHTML=`<div class="cours"><div class="top"><div class="t">${c.t}</div><div class="h">${c.h}</div></div><div class="lieu">📍 ${c.l}</div>
     <div class="videos">${c.v.map(v=>`<div class="vid"><div class="th"></div><div class="nm">${v[0]}</div><div class="du">${v[1]}</div></div>`).join('')}</div>
-    <button class="start" onclick="location.href='05-atelier-rapide.html'">▶ Réviser ce cours (${c.v.length} vidéos)</button></div>`;
+    <button class="start" onclick="location.href='../04-atelier/05-atelier-rapide.html'">▶ Réviser ce cours (${c.v.length} vidéos)</button></div>`;
 }
 renderWeek();renderMain();
 </script>
