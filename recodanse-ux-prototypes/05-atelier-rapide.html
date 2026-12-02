@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>05 — Atelier · Variant B (rapide / personne pressée) · ReCoDanse</title>
+<style>
+  :root{--txt:#fff;--muted:#b9b9c4;--accent:#ff5c7a;--accent2:#8b5cf6;--panel:rgba(16,16,22,.94)}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+  body{background:#000;display:flex;justify-content:center}
+  .phone{width:100%;max-width:390px;height:100dvh;position:relative;background:#000;overflow:hidden;touch-action:pan-y}
+  video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#111}
+  .hud{position:absolute;top:0;left:0;right:0;padding:48px 14px 12px;display:flex;align-items:flex-start;gap:8px;background:linear-gradient(rgba(0,0,0,.6),transparent);z-index:5;transition:opacity .25s}
+  .hud .ttl{flex:1;min-width:0}
+  .hud .n{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hud .c{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .hud.hide{opacity:0;pointer-events:none}
+  .pill{border:none;border-radius:20px;min-height:44px;padding:0 14px;font-size:13px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.14);color:#fff}
+  .pill.on{background:var(--accent2)}
+  .pill.acc.on{background:var(--accent)}
+  .edge{position:absolute;top:50%;transform:translateY(-50%);z-index:6;width:48px;height:96px;border:none;background:rgba(255,255,255,.07);color:#fff;font-size:22px;cursor:pointer;border-radius:14px}
+  .offline{display:none;margin-left:4px;font-size:10.5px;background:#3a2a12;color:#f5b942;border-radius:10px;padding:4px 8px;white-space:nowrap}
+  .offline.show{display:inline-block}
+  .edge.prev{left:8px}.edge.next{right:8px}
+  .bottom{position:absolute;left:0;right:0;bottom:0;z-index:6;padding:10px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.85));transition:opacity .25s}
+  .bottom.hide{opacity:0;pointer-events:none}
+  .bar{display:flex;align-items:center;gap:10px}
+  .rail{flex:1;height:4px;background:rgba(255,255,255,.28);border-radius:4px;overflow:hidden;cursor:pointer}
+  .fill{height:100%;width:0%;background:var(--accent)}
+  .queuebtn{width:100%;margin-top:10px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:none;border-radius:12px;color:#fff;padding:11px 13px;font-size:13px;cursor:pointer}
+  .queuebtn .cnt{background:var(--accent);border-radius:10px;padding:1px 8px;font-size:11.5px;font-weight:700}
+  .queue{position:absolute;left:0;right:0;bottom:0;z-index:10;background:var(--panel);backdrop-filter:blur(14px);border-top:1px solid #2c2c38;border-radius:20px 20px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .3s ease}
+  .queue.open{transform:translateY(0)}
+  .queue h3{font-size:14px;margin-bottom:4px;display:flex;justify-content:space-between}
+  .queue .sub{font-size:11.5px;color:var(--muted);margin-bottom:10px}
+  .qitem{display:flex;align-items:center;gap:11px;padding:10px 8px;border-radius:10px;cursor:pointer}
+  .qitem.cur{background:rgba(255,92,122,.16);outline:1px solid var(--accent)}
+  .qitem .th{width:64px;height:42px;border-radius:8px;background:linear-gradient(135deg,#3b2d5c,#1d1d28);flex-shrink:0;position:relative}
+  .qitem .th::after{content:"▶";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10px}
+  .qitem.cur .th::after{content:"⏸"}
+  .qitem .m{flex:1;min-width:0}.qitem .n{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .qitem .d{font-size:11px;color:var(--muted)}
+  .fab-note{position:absolute;top:48px;right:14px;z-index:20;width:34px;height:34px;border-radius:50%;background:rgba(18,18,24,.8);border:1px solid #333;color:var(--accent);font-size:16px;cursor:pointer}
+  .uxnote{position:absolute;inset:0;background:rgba(8,8,12,.97);z-index:50;padding:56px 24px;display:none;overflow-y:auto;color:#e8e8ee}
+  .uxnote.open{display:block}
+  .uxnote h3{font-size:18px;margin-bottom:12px;color:var(--accent)}
+  .uxnote p,.uxnote li{font-size:13.5px;line-height:1.6;margin-bottom:10px}
+  .uxnote ul{padding-left:18px}
+  .uxnote .close{position:sticky;top:0;float:right;background:#1c1c24;border:1px solid #333;color:#fff;border-radius:20px;padding:8px 14px;font-size:13px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+  <video id="vid" playsinline preload="auto" src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"></video>
+  <button class="fab-note" onclick="document.getElementById('ux').classList.add('open')">💡</button>
+
+  <div class="hud" id="hud">
+    <div class="ttl"><div class="n" id="vname">Enchufla + tour à droite</div><div class="c" id="vpos">Séance · vidéo 1/4 · Cours du jeudi</div></div>
+    <span class="offline" id="offline">📶 hors ligne · cache</span>
+    <button class="pill acc on" id="loopBtn">🔁</button>
+    <button class="pill" data-s="0.5">0.5×</button>
+    <button class="pill" data-s="0.75">0.75×</button>
+    <button class="pill on" data-s="1">1×</button>
+  </div>
+
+  <button class="edge prev" id="prevBtn" aria-label="Vidéo précédente">‹</button>
+  <button class="edge next" id="nextBtn" aria-label="Vidéo suivante">›</button>
+
+  <div class="bottom" id="bottom">
+    <div class="bar">
+      <button class="pill" id="playBtn">⏸</button>
+      <div class="rail" id="rail"><div class="fill" id="fill"></div></div>
+      <span style="font-size:11px;color:var(--muted)" id="time">0:00</span>
+    </div>
+    <button class="queuebtn" id="queueBtn"><span>☰ File de la séance</span><span class="cnt" id="qcnt">4</span><span style="margin-left:auto">▲</span></button>
+  </div>
+
+  <div class="queue" id="queue">
+    <h3>File de la séance <button class="pill" id="autoBtn">Auto ⏭ : off</button></h3>
+    <div class="sub">Cours du jeudi · Salsa — change de vidéo sans quitter le plein écran</div>
+    <div id="qlist"></div>
+  </div>
+
+  <div class="uxnote" id="ux">
+    <button class="close" onclick="document.getElementById('ux').classList.remove('open')">✕ Fermer</button>
+    <h3>💡 Note UX — Atelier · Variant B « rapide » (personne pressée)</h3>
+    <p><b>Scénario visé :</b> « Je révise avant le prochain cours : j'enchaîne 4 vidéos de la séance, plein écran, sans friction. »</p>
+    <p><b>Critique du variant A :</b> chaque changement de vidéo passe par la barre du haut ou sort de l'atelier — 3 à 5 taps par vidéo, perte du plein écran, perte du contexte de séance.</p>
+    <p><b>Justification des choix :</b></p>
+    <ul>
+      <li><b>File de séance (queue) en panneau coulissant</b> : liste des 4 vidéos du cours, tap = lecture immédiate, <b>plein écran conservé</b>. C'est la fonctionnalité clé demandée.</li>
+      <li><b>Boutons ‹ › persistants sur les bords</b> + <b>swipe gauche/droite</b> sur la vidéo = changer de vidéo en 1 geste, même avec les contrôles cachés.</li>
+      <li><b>Vitesses toujours visibles en haut</b> (pas enfouies dans un menu) : le ralenti sert à chaque vidéo.</li>
+      <li><b>Boucle 🔁 toujours active par défaut</b> en mode révision + option « Auto ⏭ » pour enchaîner automatiquement.</li>
+      <li>Tap simple sur la vidéo = play/pause (pas besoin d'afficher les contrôles).</li>
+    </ul>
+  </div>
+</div>
+<script>
+const VIDEOS=[
+ {n:'Enchufla + tour à droite',d:'0:48'},
+ {n:'Le pas qui résiste',d:'1:12'},
+ {n:'Enchaînement milieu',d:'1:44'},
+ {n:'Combo final',d:'0:36'}
+];
+let cur=0,auto=false;
+const vid=document.getElementById('vid'),hud=document.getElementById('hud'),bottom=document.getElementById('bottom');
+const vname=document.getElementById('vname'),vpos=document.getElementById('vpos'),fill=document.getElementById('fill'),time=document.getElementById('time');
+const queue=document.getElementById('queue'),qlist=document.getElementById('qlist');
+vid.loop=true;
+function load(i){cur=(i+VIDEOS.length)%VIDEOS.length;vname.textContent=VIDEOS[cur].n;vpos.textContent=`Séance · vidéo ${cur+1}/${VIDEOS.length} · Cours du jeudi`;vid.currentTime=0;vid.play();renderQ();}
+function renderQ(){qlist.innerHTML=VIDEOS.map((v,i)=>`<div class="qitem ${i===cur?'cur':''}" data-i="${i}"><div class="th"></div><div class="m"><div class="n">${v.n}</div><div class="d">${v.d} · ${i===cur?'en lecture':'à réviser'}</div></div></div>`).join('');document.getElementById('qcnt').textContent=VIDEOS.length;qlist.querySelectorAll('.qitem').forEach(q=>q.onclick=()=>{load(+q.dataset.i);queue.classList.remove('open');});}
+document.getElementById('nextBtn').onclick=()=>load(cur+1);
+document.getElementById('prevBtn').onclick=()=>load(cur-1);
+document.getElementById('queueBtn').onclick=()=>queue.classList.toggle('open');
+document.getElementById('autoBtn').onclick=e=>{auto=!auto;e.target.textContent=`Auto ⏭ : ${auto?'on':'off'}`;};
+vid.addEventListener('ended',()=>{if(auto)load(cur+1);});
+let uiTimer;
+function ui(show){hud.classList.toggle('hide',!show);bottom.classList.toggle('hide',!show);clearTimeout(uiTimer);if(show&&!vid.paused)uiTimer=setTimeout(()=>ui(false),3000);}
+document.getElementById('phone').addEventListener('click',e=>{if(e.target.closest('button')||e.target.closest('.queue')||e.target.closest('.uxnote')||e.target.closest('.rail'))return;vid.paused?vid.play():vid.pause();ui(true);});
+vid.addEventListener('play',()=>{document.getElementById('playBtn').textContent='⏸';ui(true);});
+vid.addEventListener('pause',()=>{document.getElementById('playBtn').textContent='▶';ui(true);});
+document.getElementById('playBtn').onclick=()=>vid.paused?vid.play():vid.pause();
+document.getElementById('loopBtn').onclick=e=>{vid.loop=!vid.loop;e.target.classList.toggle('on',vid.loop);};
+hud.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;vid.playbackRate=+b.dataset.s;hud.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('on',x===b));});
+vid.addEventListener('timeupdate',()=>{if(!vid.duration)return;fill.style.width=(vid.currentTime/vid.duration*100)+'%';time.textContent=fmt(vid.currentTime);});
+document.getElementById('rail').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();vid.currentTime=(e.clientX-r.left)/r.width*vid.duration;});
+function fmt(s){return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');}
+let sx=null;
+document.getElementById('phone').addEventListener('touchstart',e=>{if(e.target.closest('.queue')||e.target.closest('button'))return;sx=e.touches[0].clientX;},{passive:true});
+document.getElementById('phone').addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60){dx<0?load(cur+1):load(cur-1);ui(true);}sx=null;},{passive:true});
+if(!navigator.onLine){document.getElementById('offline').classList.add('show');}
+window.addEventListener('offline',()=>document.getElementById('offline').classList.add('show'));
+window.addEventListener('online',()=>document.getElementById('offline').classList.remove('show'));
+load(0);
+</script>
+</body>
+</html>

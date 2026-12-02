@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>07 — Atelier · Variant D (entraînement guidé + self-cam) · ReCoDanse</title>
+<style>
+  :root{--txt:#fff;--muted:#b9b9c4;--accent:#ff5c7a;--accent2:#8b5cf6;--ok:#34d399;--panel:rgba(16,16,22,.94)}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+  body{background:#000;display:flex;justify-content:center}
+  .phone{width:100%;max-width:390px;height:100dvh;position:relative;background:#000;overflow:hidden}
+  video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#111}
+  video.mirror{transform:scaleX(-1)}
+  .selfcam{position:absolute;top:52px;right:12px;width:96px;height:128px;border-radius:14px;background:linear-gradient(160deg,#3b2d5c,#14141c);border:2px solid var(--accent2);z-index:6;display:none;align-items:center;justify-content:center;font-size:26px;flex-direction:column}
+  .selfcam.show{display:flex}
+  .selfcam small{font-size:9px;color:var(--muted);margin-top:4px}
+  .rec{position:absolute;top:60px;left:14px;z-index:7;background:rgba(0,0,0,.55);border-radius:14px;padding:5px 10px;font-size:11.5px;color:#fff;display:none;align-items:center;gap:6px}
+  .rec.show{display:flex}
+  .rec i{width:8px;height:8px;border-radius:50%;background:#ff3b3b;animation:blink 1s infinite}
+  @keyframes blink{50%{opacity:.2}}
+  .count{position:absolute;inset:0;z-index:15;display:none;align-items:center;justify-content:center;font-size:110px;font-weight:800;color:#fff;text-shadow:0 0 40px rgba(255,92,122,.8);background:rgba(0,0,0,.35)}
+  .count.show{display:flex}
+  .top{position:absolute;top:0;left:0;right:0;padding:48px 14px 12px;display:flex;gap:7px;align-items:center;background:linear-gradient(rgba(0,0,0,.65),transparent);z-index:5;transition:opacity .25s}
+  .top.hide{opacity:0;pointer-events:none}
+  .top .ttl{flex:1;min-width:0}
+  .top .n{font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .top .c{font-size:11px;color:var(--muted)}
+  .pill{border:none;border-radius:20px;min-height:44px;padding:0 14px;font-size:13px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.14);color:#fff}
+  .pill.on{background:var(--accent2)}
+  .bottom{position:absolute;left:0;right:0;bottom:0;z-index:6;padding:10px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.88));transition:opacity .25s}
+  .bottom.hide{opacity:0;pointer-events:none}
+  .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .btn{background:rgba(255,255,255,.12);border:none;color:#fff;border-radius:10px;height:38px;padding:0 12px;font-size:13px;cursor:pointer}
+  .btn.on{background:var(--accent)}
+  .btn.ok.on{background:var(--ok);color:#04140c}
+  .btn.big{width:54px;height:54px;border-radius:50%;font-size:18px}
+  .spacer{flex:1}
+  .step{margin-top:10px;font-size:12px;color:var(--muted)}
+  .step b{color:#fff}
+  .paliers{display:flex;gap:5px;margin-top:8px}
+  .paliers span{font-size:11px;border:1px solid #3a3a46;border-radius:12px;padding:4px 9px;color:var(--muted)}
+  .paliers span.done{background:var(--ok);border-color:var(--ok);color:#04140c;font-weight:700}
+  .paliers span.now{border-color:var(--accent);color:var(--accent);font-weight:700}
+  .fab-note{position:absolute;top:48px;right:116px;z-index:20;width:34px;height:34px;border-radius:50%;background:rgba(18,18,24,.8);border:1px solid #333;color:var(--accent);font-size:16px;cursor:pointer}
+  .uxnote{position:absolute;inset:0;background:rgba(8,8,12,.97);z-index:50;padding:56px 24px;display:none;overflow-y:auto;color:#e8e8ee}
+  .uxnote.open{display:block}
+  .uxnote h3{font-size:18px;margin-bottom:12px;color:var(--accent)}
+  .uxnote p,.uxnote li{font-size:13.5px;line-height:1.6;margin-bottom:10px}
+  .uxnote ul{padding-left:18px}
+  .uxnote .close{position:sticky;top:0;float:right;background:#1c1c24;border:1px solid #333;color:#fff;border-radius:20px;padding:8px 14px;font-size:13px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+  <video id="vid" playsinline preload="auto" src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"></video>
+  <div class="selfcam" id="selfcam">🤳<small>ta caméra</small></div>
+  <div class="rec" id="rec"><i></i>REC <span id="recT">0:00</span></div>
+  <div class="count" id="count">3</div>
+  <button class="fab-note" onclick="document.getElementById('ux').classList.add('open')">💡</button>
+  <div class="top" id="top">
+    <div class="ttl"><div class="n">Combo 8 temps</div><div class="c">Entraînement guidé · Hip-hop · Mar 11</div></div>
+    <button class="pill" id="mirrorBtn">🪞 Miroir</button>
+    <button class="pill" id="camBtn">🤳 Self-cam</button>
+  </div>
+  <div class="bottom" id="bottom">
+    <div class="row">
+      <button class="btn big on" id="startBtn">▶ Lancer</button>
+      <button class="btn" id="recBtn">⏺ filmer ma reprise</button>
+      <div class="spacer"></div>
+      <button class="btn" id="playBtn" style="display:none">⏸</button>
+    </div>
+    <div class="step" id="stepTxt">Étape <b>1/3</b> — <b>0.5×</b> : observe et décompose le combo</div>
+    <div class="paliers" id="paliers"><span data-s="0.5">0.5×</span><span data-s="0.75">0.75×</span><span data-s="1">1×</span></div>
+  </div>
+
+  <div class="uxnote" id="ux">
+    <button class="close" onclick="document.getElementById('ux').classList.remove('open')">✕ Fermer</button>
+    <h3>💡 Note UX — Atelier · Variant D « entraînement guidé + self-cam »</h3>
+    <p><b>Scénario visé (non couvert par la bêta décrite) :</b> « Je m'entraîne seule chez moi : compte à rebours, paliers de vitesse guidés 0.5→1×, ma caméra en vignette pour me corriger, et j'enregistre ma reprise pour comparer. »</p>
+    <p><b>Critique :</b> la bêta annonce ralenti + boucle, mais rien sur (a) un démarrage structuré (compte à rebours), (b) la progression guidée par paliers, (c) se filmer soi-même en parallèle de la vidéo originale — pourtant c'est le cœur de la pédagogie « refais-le et vérifie ». Le mode miroir (inverser la vidéo pour suivre comme en face d'un prof) manque aussi.</p>
+    <p><b>Justification des choix :</b></p>
+    <ul>
+      <li><b>« ▶ Lancer » démarre un compte à rebours 3-2-1</b> puis enchaîne les paliers 0.5× → 0.75× → 1× automatiquement (chaque palier = X boucles).</li>
+      <li><b>Self-cam en vignette</b> (PiP) + bouton REC : enregistrer sa propre reprise, puis comparer côte à côte — scénario « danser avec soi-même ».</li>
+      <li><b>Miroir 🪞</b> : inverse la vidéo pour que sa gauche corresponde à la tienne.</li>
+      <li>Indicateur d'étape visible en permanence : la séance a un début, des paliers, une fin.</li>
+    </ul>
+  </div>
+</div>
+<script>
+const vid=document.getElementById('vid');
+const top=document.getElementById('top'),bottom=document.getElementById('bottom');
+const count=document.getElementById('count'),selfcam=document.getElementById('selfcam'),rec=document.getElementById('rec'),recT=document.getElementById('recT');
+const startBtn=document.getElementById('startBtn'),playBtn=document.getElementById('playBtn'),stepTxt=document.getElementById('stepTxt');
+const PALIERS=[0.5,0.75,1];let etape=0,bouclesParPalier=3,boucles=0,recOn=false,recStart=0;
+vid.loop=true;
+let uiTimer;
+function ui(show){top.classList.toggle('hide',!show);bottom.classList.toggle('hide',!show);clearTimeout(uiTimer);if(show&&!vid.paused)uiTimer=setTimeout(()=>ui(false),3500);}
+document.getElementById('phone').addEventListener('click',e=>{if(e.target.closest('button')||e.target.closest('.uxnote')||e.target.closest('.count'))return;ui(true);});
+startBtn.onclick=()=>{
+  etape=0;boucles=0;startBtn.style.display='none';playBtn.style.display='block';
+  let c=3;count.classList.add('show');count.textContent=c;
+  const iv=setInterval(()=>{c--;if(c>0){count.textContent=c;}else{clearInterval(iv);count.classList.remove('show');demarrer();}},800);
+};
+function demarrer(){vid.playbackRate=PALIERS[0];vid.currentTime=0;vid.play();majEtape();ui(true);}
+function majEtape(){
+  vid.playbackRate=PALIERS[etape];
+  stepTxt.innerHTML=`Étape <b>${etape+1}/3</b> — <b>${PALIERS[etape]}×</b> : ${['observe et décompose le combo','répète au ralenti en suivant','passe à vitesse réelle'][etape]}`;
+  document.querySelectorAll('#paliers span').forEach((s,i)=>{s.classList.toggle('done',i<etape);s.classList.toggle('now',i===etape);});
+}
+vid.addEventListener('loop',()=>{
+  if(vid.paused)return;
+  boucles++;
+  if(boucles>=bouclesParPalier){boucles=0;if(etape<PALIERS.length-1){etape++;majEtape();}}
+});
+vid.addEventListener('play',()=>{playBtn.textContent='⏸';ui(true);});
+vid.addEventListener('pause',()=>{playBtn.textContent='▶';ui(true);});
+playBtn.onclick=()=>vid.paused?vid.play():vid.pause();
+document.getElementById('mirrorBtn').onclick=e=>{vid.classList.toggle('mirror');e.target.classList.toggle('on');};
+document.getElementById('camBtn').onclick=e=>{selfcam.classList.toggle('show');e.target.classList.toggle('on');};
+document.getElementById('recBtn').onclick=e=>{
+  recOn=!recOn;e.target.classList.toggle('on',recOn);rec.classList.toggle('show',recOn);
+  if(recOn){recStart=Date.now();const iv=setInterval(()=>{if(!recOn){clearInterval(iv);return;}recT.textContent=Math.floor((Date.now()-recStart)/1000)+'s';},500);}
+};
+</script>
+</body>
+</html>

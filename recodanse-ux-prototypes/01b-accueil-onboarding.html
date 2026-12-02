@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>01B — Accueil onboarding · ReCoDanse</title>
+<style>
+  :root{--bg:#0e0e12;--card:#1a1a22;--line:#2a2a35;--txt:#f2f2f5;--muted:#9a9aa6;--accent:#ff5c7a;--accent2:#8b5cf6;}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,'Segoe UI',Roboto,sans-serif}
+  body{background:#000;display:flex;justify-content:center}
+  .phone{width:100%;max-width:390px;height:100dvh;background:var(--bg);color:var(--txt);position:relative;overflow:hidden;display:flex;flex-direction:column}
+  .skip{position:absolute;top:52px;right:20px;z-index:5;background:none;border:none;color:var(--muted);font-size:13px;cursor:pointer}
+  .slides{flex:1;display:flex;transition:transform .35s ease}
+  .slide{min-width:100%;padding:90px 28px 20px;display:flex;flex-direction:column}
+  .illu{height:280px;border-radius:20px;background:linear-gradient(135deg,#3b2d5c,#1d1d28);display:flex;align-items:center;justify-content:center;font-size:64px;margin-bottom:26px;position:relative;overflow:hidden}
+  .slide h2{font-size:23px;line-height:1.25;margin-bottom:10px}
+  .slide h2 span{color:var(--accent)}
+  .slide p{color:var(--muted);font-size:14px;line-height:1.55}
+  .dots{display:flex;gap:7px;justify-content:center;padding:14px 0}
+  .dots i{width:7px;height:7px;border-radius:50%;background:#33333f}
+  .dots i.on{background:var(--accent);width:20px;border-radius:4px}
+  .actions{padding:0 28px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+  .cta{border:none;border-radius:14px;padding:15px;font-size:16px;font-weight:700;cursor:pointer}
+  .cta.primary{background:var(--accent);color:#fff}
+  .cta.ghost{background:var(--card);color:var(--txt);border:1px solid var(--line)}
+  .fab-note{position:absolute;top:52px;left:16px;z-index:40;width:34px;height:34px;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--accent);font-size:16px;cursor:pointer}
+  .uxnote{position:absolute;inset:0;background:rgba(10,10,14,.97);z-index:50;padding:56px 24px;display:none;overflow-y:auto}
+  .uxnote.open{display:block}
+  .uxnote h3{font-size:18px;margin-bottom:12px;color:var(--accent)}
+  .uxnote p,.uxnote li{font-size:13.5px;line-height:1.6;color:#d8d8e0;margin-bottom:10px}
+  .uxnote ul{padding-left:18px}
+  .uxnote .close{position:sticky;top:0;float:right;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:20px;padding:8px 14px;font-size:13px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="phone">
+  <button class="fab-note" onclick="document.getElementById('ux').classList.add('open')">💡</button>
+  <button class="skip" onclick="go(2)">Passer</button>
+  <div class="slides" id="slides">
+    <div class="slide"><div class="illu">🎥</div><h2>Filme ton <span>cours</span></h2><p>Depuis la galerie de ton téléphone, en un geste. Tes vidéos de cours ne sont plus perdues.</p></div>
+    <div class="slide"><div class="illu">🏷️</div><h2>Nomme chaque <span>passage</span></h2><p>« Enchufla », « tour à droite »… Tape quelques lettres et retrouve la vidéo du cours de jeudi.</p></div>
+    <div class="slide"><div class="illu">⏪</div><h2>Ralentis, boucle, <span>progresse</span></h2><p>L'atelier de danse répète le passage difficile au ralenti, jusqu'à ce que tu le maîtrises. Essaie la démo, sans compte.</p></div>
+  </div>
+  <div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
+  <div class="actions">
+    <button class="cta primary" onclick="go(Math.min(idx+1,2))" id="next">Suivant</button>
+    <button class="cta ghost" onclick="location.href='05-atelier-rapide.html'">▶ Essayer la démo maintenant</button>
+  </div>
+
+  <div class="uxnote" id="ux">
+    <button class="close" onclick="document.getElementById('ux').classList.remove('open')">✕ Fermer</button>
+    <h3>💡 Note UX — Accueil · Variant B (onboarding)</h3>
+    <p><b>Intérêt :</b> convertir un nouveau visiteur en 3 écrans, en racontant la boucle Rec → ReDanse : filmer, nommer, réviser.</p>
+    <p><b>Justification :</b> le variant A (01-accueil.html) montre la valeur mais part du principe que l'utilisateur connaît déjà le produit. Celui-ci explique le mécanisme en 10 secondes, avec un CTA démo visible à chaque étape (« essayer maintenant »), ce qui colle à la promesse « sans compte » du site. Le bouton « Passer » respecte les utilisateurs pressés.</p>
+  </div>
+</div>
+<script>
+let idx=0;const slides=document.getElementById('slides'),dots=document.getElementById('dots').children,next=document.getElementById('next');
+function go(i){idx=i;slides.style.transform=`translateX(-${idx*100}%)`;[...dots].forEach((d,k)=>d.classList.toggle('on',k===idx));next.textContent=idx===2?'Commencer':'Suivant';}
+</script>
+</body>
+</html>

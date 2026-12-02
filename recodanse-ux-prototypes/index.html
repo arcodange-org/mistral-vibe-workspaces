@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReCoDanse — Prototypes UX mobile</title>
+<style>
+  :root{--bg:#0e0e12;--card:#1a1a22;--txt:#f2f2f5;--muted:#9a9aa6;--accent:#ff5c7a;--accent2:#8b5cf6;}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,'Segoe UI',Roboto,sans-serif}
+  body{background:var(--bg);color:var(--txt);min-height:100vh;padding:32px 20px}
+  .wrap{max-width:760px;margin:0 auto}
+  h1{font-size:26px;margin-bottom:6px}
+  h1 span{color:var(--accent)}
+  .sub{color:var(--muted);margin-bottom:10px;line-height:1.5}
+  h2{font-size:15px;color:var(--accent2);margin:26px 0 12px;text-transform:uppercase;letter-spacing:.8px}
+  .grid{display:grid;gap:12px}
+  a.card{display:block;background:var(--card);border:1px solid #2a2a35;border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--txt);transition:.15s}
+  a.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+  a.card .t{font-weight:700;font-size:15.5px;margin-bottom:4px}
+  a.card .d{color:var(--muted);font-size:13px;line-height:1.45}
+  .tag{display:inline-block;font-size:11px;background:#2a2a3a;color:var(--accent2);border-radius:20px;padding:2px 10px;margin-top:9px;margin-right:6px}
+  .note{margin-top:26px;background:#16121f;border:1px solid #3a2f55;border-radius:12px;padding:16px;font-size:13px;color:#cfc6ea;line-height:1.55}
+  .doc{color:var(--accent2);text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>ReCoDanse <span>— maquettes UX mobile</span></h1>
+  <p class="sub">Prototypes HTML des écrans clés après audit de recodanse.fr, au format mobile (390 px). Chaque écran embarque un panneau « 💡 Note UX » rappelant l'intérêt de l'écran, la critique et les justifications. Docs : <a class="doc" href="audit.md">audit.md</a> · <a class="doc" href="ux-scenarios.md">ux-scenarios.md</a> (scénarios + Mermaid) · <a class="doc" href="plan-taches.md">plan-taches.md</a> (boucle de critique).</p>
+
+  <h2>Écran 1 — Accueil (2 variants)</h2>
+  <div class="grid">
+    <a class="card" href="01-accueil.html"><div class="t">01A — Accueil · reprise rapide</div><div class="d">Démo sans compte, carte « Reprendre » avec progression, passages récents.</div><span class="tag">Variant A</span></a>
+    <a class="card" href="01b-accueil-onboarding.html"><div class="t">01B — Accueil · onboarding 3 slides</div><div class="d">Filmer → nommer → réviser, CTA démo à chaque étape, « Passer ».</div><span class="tag">Variant B</span></a>
+  </div>
+
+  <h2>Écran 2 — Mes passages (2 variants)</h2>
+  <div class="grid">
+    <a class="card" href="02-mes-passages.html"><div class="t">02A — Liste + recherche instantanée</div><div class="d">Recherche dès 1 caractère, filtres Récents/Favoris/Semaine, favoris sur la ligne.</div><span class="tag">Variant A</span></a>
+    <a class="card" href="02b-mes-passages-grille.html"><div class="t">02B — Grille + nuage de tags</div><div class="d">Vue mosaïque façon storyboard, filtrage par #tags, bascule liste/grille.</div><span class="tag">Variant B</span></a>
+  </div>
+
+  <h2>Écran 3 — Mes cours (2 variants)</h2>
+  <div class="grid">
+    <a class="card" href="03-mes-cours-calendrier.html"><div class="t">03A — Calendrier semaine</div><div class="d">Semaine en bandeau, vidéos de la séance directement sur la carte, « ▶ Réviser ce cours ».</div><span class="tag">Variant A</span></a>
+    <a class="card" href="03b-mes-cours-timeline.html"><div class="t">03B — Timeline chronologique</div><div class="d">Historique des cours avec nombre de vidéos, pour remonter dans le passé.</div><span class="tag">Variant B</span></a>
+  </div>
+
+  <h2>Écran 4 — Atelier de danse / entraînement (4 variants)</h2>
+  <div class="grid">
+    <a class="card" href="04-atelier-classique.html"><div class="t">04 — Variant A · lecteur classique</div><div class="d">Plein écran, contrôles au tap : lecture, vitesses, boucle globale, marqueurs.</div><span class="tag">Baseline</span></a>
+    <a class="card" href="05-atelier-rapide.html"><div class="t">05 — Variant B · rapide (personne pressée)</div><div class="d">File de séance : changer de vidéo en restant plein écran (panneau, boutons ‹ ›, swipe), vitesses visibles, auto-enchaînement.</div><span class="tag">Scénario 1</span><span class="tag">Clé</span></a>
+    <a class="card" href="06-atelier-seance.html"><div class="t">06 — Variant C · séance structurée A-B</div><div class="d">Boucle A-B sur la timeline, marqueurs nommés, compteur de répétitions avec objectif, récap de fin.</div><span class="tag">Scénario 2</span></a>
+    <a class="card" href="07-atelier-guide.html"><div class="t">07 — Variant D · entraînement guidé</div><div class="d">Compte à rebours, paliers 0.5→0.75→1×, self-cam PiP, mode miroir, enregistrement de sa reprise.</div><span class="tag">Scénario 3</span><span class="tag">Non couvert par la bêta</span></a>
+  </div>
+
+  <div class="note">📱 Ouvrez les fichiers depuis un mobile (ou en mode « appareil mobile » des outils de dev) pour le vrai format 390 px. 📄 <b>audit.md</b> : audit + justifications · <b>ux-scenarios.md</b> : 7 scénarios concrets en listes ordonnées + diagrammes de séquence Mermaid · <b>plan-taches.md</b> : plan avec étape de critique auto-génératrice.</div>
+</div>
+</body>
+</html>

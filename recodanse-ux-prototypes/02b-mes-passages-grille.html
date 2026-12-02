@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>02B — Mes passages (grille) · ReCoDanse</title>
+<style>
+  :root{--bg:#0e0e12;--card:#1a1a22;--line:#2a2a35;--txt:#f2f2f5;--muted:#9a9aa6;--accent:#ff5c7a;--accent2:#8b5cf6;}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,'Segoe UI',Roboto,sans-serif}
+  body{background:#000;display:flex;justify-content:center}
+  .phone{width:100%;max-width:390px;height:100dvh;background:var(--bg);color:var(--txt);position:relative;display:flex;flex-direction:column;overflow:hidden}
+  header{padding:52px 20px 8px;display:flex;align-items:center}
+  header h1{font-size:22px;flex:1}
+  .views{display:flex;gap:6px;background:var(--card);border-radius:10px;padding:3px}
+  .views button{border:none;background:none;color:var(--muted);font-size:15px;padding:5px 10px;border-radius:8px;cursor:pointer}
+  .views button.on{background:#33333f;color:var(--txt)}
+  .search{padding:8px 20px 6px}
+  .search input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;color:var(--txt);font-size:15px;outline:none}
+  .tagcloud{display:flex;flex-wrap:wrap;gap:7px;padding:10px 20px 12px}
+  .tag{font-size:12px;background:#2a2a3a;color:var(--accent2);border-radius:14px;padding:6px 12px;cursor:pointer;border:1px solid transparent}
+  .tag.on{background:var(--accent2);color:#fff}
+  main{flex:1;overflow-y:auto;padding:0 20px 90px;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
+  .cell{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer}
+  .cell .th{height:96px;background:linear-gradient(135deg,#3b2d5c,#1d1d28);position:relative}
+  .cell .th::after{content:"▶";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff}
+  .cell .th .dur{position:absolute;bottom:5px;right:6px;font-size:10px;background:rgba(0,0,0,.65);padding:1px 5px;border-radius:5px;z-index:1}
+  .cell .nm{font-size:12.5px;font-weight:600;padding:8px 10px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cell .cs{font-size:10.5px;color:var(--muted);padding:0 10px 10px}
+  nav{position:absolute;bottom:0;left:0;right:0;background:rgba(20,20,27,.92);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+  nav a{flex:1;text-align:center;color:var(--muted);text-decoration:none;font-size:11px}
+  nav a.on{color:var(--accent)}
+  nav a i{display:block;font-style:normal;font-size:19px;margin-bottom:3px}
+  .fab-note{position:absolute;top:52px;right:16px;z-index:40;width:34px;height:34px;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--accent);font-size:16px;cursor:pointer}
+  .uxnote{position:absolute;inset:0;background:rgba(10,10,14,.97);z-index:50;padding:56px 24px;display:none;overflow-y:auto}
+  .uxnote.open{display:block}
+  .uxnote h3{font-size:18px;margin-bottom:12px;color:var(--accent)}
+  .uxnote p,.uxnote li{font-size:13.5px;line-height:1.6;color:#d8d8e0;margin-bottom:10px}
+  .uxnote ul{padding-left:18px}
+  .uxnote .close{position:sticky;top:0;float:right;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:20px;padding:8px 14px;font-size:13px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="phone">
+  <button class="fab-note" onclick="document.getElementById('ux').classList.add('open')">💡</button>
+  <header>
+    <h1>Mes passages</h1>
+    <div class="views"><button onclick="location.href='02-mes-passages.html'">☰</button><button class="on">▦</button></div>
+  </header>
+  <div class="search"><input id="q" placeholder="🔍 Rechercher…" oninput="filtrer()"></div>
+  <div class="tagcloud" id="tags"></div>
+  <main id="grille"></main>
+  <nav>
+    <a href="01-accueil.html"><i>🏠</i>Accueil</a>
+    <a class="on" href="#"><i>🎞</i>Passages</a>
+    <a href="03-mes-cours-calendrier.html"><i>📅</i>Cours</a>
+    <a href="04-atelier-classique.html"><i>🎬</i>Atelier</a>
+  </nav>
+  <div class="uxnote" id="ux">
+    <button class="close" onclick="document.getElementById('ux').classList.remove('open')">✕ Fermer</button>
+    <h3>💡 Note UX — Mes passages · Variant B (grille + nuage de tags)</h3>
+    <p><b>Intérêt :</b> pour un utilisateur qui pense en « mouvements » plutôt qu'en « vidéos », parcourir visuellement ses passages comme un storyboard de chorégraphie.</p>
+    <p><b>Justification :</b> la vue liste (02) est meilleure pour la recherche textuelle ; la grille 2 colonnes est meilleure pour reconnaître un passage à sa miniature et naviguer par tags. Le nuage de tags sert de raccourci de filtrage quand on a oublié le nom exact. Bascule ☰/▦ pour choisir le mode selon le contexte.</p>
+  </div>
+</div>
+<script>
+const VIDS=[
+ {n:'Enchufla + tour à droite',c:'Salsa · Jeu 13',d:'0:48',t:['enchufla','tour','salsa']},
+ {n:'Le pas qui résiste',c:'Salsa · Jeu 13',d:'1:12',t:['pas','salsa']},
+ {n:'Combo 8 temps',c:'Hip-hop · Mar 11',d:'0:36',t:['combo','hip-hop']},
+ {n:'Pirouette lente',c:'Classique · Sam 16',d:'2:05',t:['pirouette','classique']},
+ {n:'Enchaînement milieu',c:'Salsa · Jeu 13',d:'1:44',t:['enchaînement','salsa']},
+ {n:'Combo final',c:'Salsa · Jeu 13',d:'0:36',t:['combo','final','salsa']},
+ {n:'Échauffement',c:'Mer 12',d:'0:58',t:['échauffement']},
+ {n:'Choré ouverture',c:'Hip-hop · Mar 11',d:'1:20',t:['choré','hip-hop']}
+];
+const TAGS=['salsa','hip-hop','combo','enchufla','classique','final'];
+let actif=new Set();
+const tagsEl=document.getElementById('tags'), grille=document.getElementById('grille');
+TAGS.forEach(t=>{const b=document.createElement('span');b.className='tag';b.textContent='#'+t;b.onclick=()=>{actif.has(t)?actif.delete(t):actif.add(t);b.classList.toggle('on');filtrer();};tagsEl.appendChild(b);});
+function filtrer(){
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  grille.innerHTML='';
+  VIDS.filter(v=>(!actif.size||v.t.some(t=>actif.has(t)))&&(!q||v.n.toLowerCase().includes(q)||v.c.toLowerCase().includes(q)))
+    .forEach(v=>{const c=document.createElement('div');c.className='cell';c.innerHTML=`<div class="th"><span class="dur">${v.d}</span></div><div class="nm">${v.n}</div><div class="cs">${v.c}</div>`;c.onclick=()=>location.href='05-atelier-rapide.html';grille.appendChild(c);});
+}
+filtrer();
+</script>
+</body>
+</html>

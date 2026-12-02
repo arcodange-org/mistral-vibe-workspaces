@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>04 — Atelier · Variant A (classique) · ReCoDanse</title>
+<style>
+  :root{--bg:#000;--txt:#fff;--muted:#b9b9c4;--accent:#ff5c7a;--accent2:#8b5cf6;--panel:rgba(18,18,24,.92)}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+  body{background:#000;display:flex;justify-content:center}
+  .phone{width:100%;max-width:390px;height:100dvh;position:relative;background:#000;overflow:hidden}
+  video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#111}
+  .top{position:absolute;top:0;left:0;right:0;padding:50px 16px 14px;display:flex;align-items:center;gap:10px;background:linear-gradient(rgba(0,0,0,.65),transparent);opacity:0;transition:.25s;z-index:5}
+  .top.show{opacity:1}
+  .top .back{color:#fff;font-size:22px;text-decoration:none}
+  .top .ttl{flex:1;min-width:0}
+  .top .ttl .n{font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .top .ttl .c{font-size:11.5px;color:var(--muted)}
+  .ctrl{position:absolute;left:0;right:0;bottom:0;padding:14px 16px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.8));opacity:0;transition:.25s;z-index:5}
+  .ctrl.show{opacity:1}
+  .timeline{position:relative;height:22px;display:flex;align-items:center;cursor:pointer}
+  .rail{width:100%;height:4px;background:rgba(255,255,255,.28);border-radius:4px;overflow:hidden}
+  .fill{height:100%;width:0%;background:var(--accent);border-radius:4px}
+  .knob{position:absolute;top:50%;left:0%;width:13px;height:13px;border-radius:50%;background:#fff;transform:translate(-50%,-50%)}
+  .row{display:flex;align-items:center;gap:10px;margin-top:10px}
+  .btn{background:rgba(255,255,255,.12);border:none;color:#fff;border-radius:10px;min-width:44px;height:40px;padding:0 12px;font-size:15px;cursor:pointer}
+  .btn.on{background:var(--accent)}
+  .btn.big{width:58px;height:58px;border-radius:50%;font-size:20px;background:rgba(255,255,255,.16)}
+  .spacer{flex:1}
+  .speed{display:flex;gap:6px}
+  .speed button{background:rgba(255,255,255,.12);border:none;color:#fff;border-radius:14px;height:32px;padding:0 11px;font-size:12.5px;cursor:pointer}
+  .speed button.on{background:var(--accent2)}
+  .markers{display:flex;gap:6px;margin-top:10px;overflow-x:auto}
+  .mk{flex-shrink:0;background:rgba(139,92,246,.25);border:1px solid var(--accent2);color:#d9ccff;border-radius:14px;padding:6px 11px;font-size:11.5px;cursor:pointer}
+  .fab-note{position:absolute;top:50px;right:14px;z-index:20;width:34px;height:34px;border-radius:50%;background:rgba(18,18,24,.8);border:1px solid #333;color:var(--accent);font-size:16px;cursor:pointer}
+  .uxnote{position:absolute;inset:0;background:rgba(8,8,12,.97);z-index:50;padding:56px 24px;display:none;overflow-y:auto;color:#e8e8ee}
+  .uxnote.open{display:block}
+  .uxnote h3{font-size:18px;margin-bottom:12px;color:var(--accent)}
+  .uxnote p,.uxnote li{font-size:13.5px;line-height:1.6;margin-bottom:10px}
+  .uxnote ul{padding-left:18px}
+  .uxnote .close{position:sticky;top:0;float:right;background:#1c1c24;border:1px solid #333;color:#fff;border-radius:20px;padding:8px 14px;font-size:13px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+  <video id="vid" playsinline preload="metadata" src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"></video>
+  <button class="fab-note" onclick="document.getElementById('ux').classList.add('open')">💡</button>
+  <div class="top" id="top">
+    <a class="back" href="02-mes-passages.html">‹</a>
+    <div class="ttl"><div class="n">Enchufla + tour à droite</div><div class="c">Cours du jeudi · Salsa · 0:48</div></div>
+    <button class="btn" id="btnNext" title="Passage suivant">⏭</button>
+  </div>
+  <div class="ctrl" id="ctrl">
+    <div class="timeline" id="tl"><div class="rail"><div class="fill" id="fill"></div></div><div class="knob" id="knob"></div></div>
+    <div class="row">
+      <button class="btn" id="btnBack10">-10s</button>
+      <button class="btn big" id="btnPlay">▶</button>
+      <button class="btn on" id="btnLoop">🔁</button>
+      <div class="spacer"></div>
+      <div class="speed" id="speeds">
+        <button data-s="0.5">0.5×</button><button data-s="0.75">0.75×</button><button class="on" data-s="1">1×</button>
+      </div>
+    </div>
+    <div class="markers">
+      <span class="mk" data-t="0">▶ Début</span><span class="mk" data-t="0.3">Enchufla</span><span class="mk" data-t="0.6">Tour à droite</span><span class="mk" data-t="0.85">Final</span>
+    </div>
+  </div>
+
+  <div class="uxnote" id="ux">
+    <button class="close" onclick="document.getElementById('ux').classList.remove('open')">✕ Fermer</button>
+    <h3>💡 Note UX — Atelier · Variant A « classique »</h3>
+    <p><b>Intérêt de l'écran :</b> c'est l'atelier de danse du site — ouvrir un passage, <b>ralentir</b> et <b>répéter en boucle</b> pour réviser. Plein écran, contrôles au tap sur la vidéo.</p>
+    <p><b>Critique constructive :</b> ce variant reproduit le lecteur « standard » (contrôles qui apparaissent au tap). Problème pour la révision : <b>« ⏭ passage suivant » est dans la barre du haut</b>, donc changer de vidéo demande de rouvrir les contrôles — et selon le parcours du site, sortir complètement de l'atelier. Le ralenti n'a pas de paliers guidés (0.5 → 1×), la boucle est globale (toute la vidéo), pas un extrait A-B.</p>
+    <p><b>Justification des choix :</b></p>
+    <ul>
+      <li>Tap sur la vidéo = afficher/masquer les contrôles (pattern connu, plein écran préservé).</li>
+      <li>Boucle 🔁 globale + marqueurs cliquables pour sauter à un moment nommé (complète la recherche « par nom » de Mes passages).</li>
+      <li>Vitesses 0.5 / 0.75 / 1× en pills : le ralenti est la fonction cœur, il doit être à 1 tap.</li>
+      <li>Ce variant sert de <b>baseline</b> : les variants B, C, D corrigent précisément ses défauts pour l'entraînement.</li>
+    </ul>
+  </div>
+</div>
+<script>
+const vid=document.getElementById('vid'),top=document.getElementById('top'),ctrl=document.getElementById('ctrl');
+const fill=document.getElementById('fill'),knob=document.getElementById('knob'),tl=document.getElementById('tl');
+const btnPlay=document.getElementById('btnPlay'),btnLoop=document.getElementById('btnLoop');
+let uiTimer;
+function toggleUI(force){const show=force!==undefined?force:!(top.classList.contains('show'));top.classList.toggle('show',show);ctrl.classList.toggle('show',show);clearTimeout(uiTimer);if(show&&!vid.paused)uiTimer=setTimeout(()=>toggleUI(false),3500);}
+document.getElementById('phone').addEventListener('click',e=>{if(e.target.closest('.uxnote')||e.target.closest('button')||e.target.closest('.mk')||e.target.closest('.timeline'))return;vid.paused?vid.play():vid.pause();toggleUI();});
+btnPlay.onclick=()=>{vid.paused?vid.play():vid.pause();};
+vid.addEventListener('play',()=>btnPlay.textContent='⏸');
+vid.addEventListener('pause',()=>{btnPlay.textContent='▶';toggleUI(true);});
+btnLoop.onclick=()=>{vid.loop=!vid.loop;btnLoop.classList.toggle('on',vid.loop);};
+document.getElementById('speeds').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vid.playbackRate=+b.dataset.s;document.querySelectorAll('#speeds button').forEach(x=>x.classList.toggle('on',x===b));});
+vid.addEventListener('timeupdate',()=>{if(!vid.duration)return;const p=vid.currentTime/vid.duration*100;fill.style.width=p+'%';knob.style.left=p+'%';});
+tl.addEventListener('click',e=>{const r=tl.getBoundingClientRect();vid.currentTime=(e.clientX-r.left)/r.width*vid.duration;});
+document.getElementById('btnBack10').onclick=()=>vid.currentTime=Math.max(0,vid.currentTime-10);
+document.querySelectorAll('.mk').forEach(m=>m.onclick=()=>{vid.currentTime=+m.dataset.t*vid.duration;vid.play();});
+document.getElementById('btnNext').onclick=()=>location.href='05-atelier-rapide.html';
+</script>
+</body>
+</html>

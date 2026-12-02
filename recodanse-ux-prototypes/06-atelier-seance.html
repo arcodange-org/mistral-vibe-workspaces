@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>06 — Atelier · Variant C (séance structurée A-B) · ReCoDanse</title>
+<style>
+  :root{--txt:#fff;--muted:#b9b9c4;--accent:#ff5c7a;--accent2:#8b5cf6;--panel:rgba(16,16,22,.94)}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+  body{background:#000;display:flex;justify-content:center}
+  .phone{width:100%;max-width:390px;height:100dvh;position:relative;background:#000;overflow:hidden}
+  video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#111}
+  .top{position:absolute;top:0;left:0;right:0;padding:48px 14px 12px;display:flex;gap:8px;align-items:center;background:linear-gradient(rgba(0,0,0,.65),transparent);z-index:5;transition:opacity .25s}
+  .top.hide{opacity:0;pointer-events:none}
+  .top .ttl{flex:1;min-width:0}
+  .top .n{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .top .c{font-size:11.5px;color:var(--muted)}
+  .pill{border:none;border-radius:20px;min-height:44px;padding:0 14px;font-size:13px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.14);color:#fff}
+  .pill.on{background:var(--accent2)}
+  .pill.acc.on{background:var(--accent)}
+  .bottom{position:absolute;left:0;right:0;bottom:0;z-index:6;padding:12px 14px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.88));transition:opacity .25s}
+  .bottom.hide{opacity:0;pointer-events:none}
+  .abzone{position:relative;height:30px;cursor:pointer}
+  .rail{position:absolute;top:13px;width:100%;height:4px;background:rgba(255,255,255,.28);border-radius:4px}
+  .ab{position:absolute;top:13px;height:4px;background:var(--accent2);border-radius:4px;display:none}
+  .fill{position:absolute;top:13px;left:0;height:4px;background:var(--accent);border-radius:4px}
+  .h{position:absolute;top:4px;width:22px;height:22px;border-radius:6px;background:var(--accent2);color:#fff;font-size:11px;font-weight:800;display:none;align-items:center;justify-content:center}
+  .h.a{left:0}.h.b{left:100%;transform:translateX(-100%)}
+  .row{display:flex;align-items:center;gap:9px;margin-top:12px;flex-wrap:wrap}
+  .btn{background:rgba(255,255,255,.12);border:none;color:#fff;border-radius:10px;height:40px;padding:0 13px;font-size:14px;cursor:pointer}
+  .btn.big{width:56px;height:56px;border-radius:50%;font-size:19px}
+  .btn.on{background:var(--accent)}
+  .spacer{flex:1}
+  .reps{text-align:right}
+  .reps .big{font-size:22px;font-weight:800;color:var(--accent)}
+  .reps .obj{font-size:11px;color:var(--muted)}
+  .ring{width:46px;height:46px}
+  .mkbar{display:flex;gap:6px;margin-top:10px;overflow-x:auto}
+  .mk{flex-shrink:0;background:rgba(139,92,246,.25);border:1px solid var(--accent2);color:#d9ccff;border-radius:14px;padding:6px 11px;font-size:11.5px;cursor:pointer}
+  .summary{position:absolute;inset:0;background:rgba(8,8,12,.96);z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}
+  .summary.open{display:flex}
+  .summary h2{font-size:22px;margin-bottom:8px}
+  .summary p{color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:20px}
+  .summary .cta{background:var(--accent);border:none;color:#fff;border-radius:14px;padding:14px 26px;font-size:15px;font-weight:700;cursor:pointer}
+  .fab-note{position:absolute;top:48px;right:14px;z-index:20;width:34px;height:34px;border-radius:50%;background:rgba(18,18,24,.8);border:1px solid #333;color:var(--accent);font-size:16px;cursor:pointer}
+  .uxnote{position:absolute;inset:0;background:rgba(8,8,12,.97);z-index:50;padding:56px 24px;display:none;overflow-y:auto;color:#e8e8ee}
+  .uxnote.open{display:block}
+  .uxnote h3{font-size:18px;margin-bottom:12px;color:var(--accent)}
+  .uxnote p,.uxnote li{font-size:13.5px;line-height:1.6;margin-bottom:10px}
+  .uxnote ul{padding-left:18px}
+  .uxnote .close{position:sticky;top:0;float:right;background:#1c1c24;border:1px solid #333;color:#fff;border-radius:20px;padding:8px 14px;font-size:13px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+  <video id="vid" playsinline preload="auto" src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"></video>
+  <button class="fab-note" onclick="document.getElementById('ux').classList.add('open')">💡</button>
+  <div class="top" id="top">
+    <div class="ttl"><div class="n">Le pas qui résiste</div><div class="c">Séance structurée · Cours du jeudi · Salsa</div></div>
+    <button class="pill" data-s="0.5">0.5×</button><button class="pill" data-s="0.75">0.75×</button><button class="pill on" data-s="1">1×</button>
+  </div>
+  <div class="bottom" id="bottom">
+    <div class="abzone" id="zone">
+      <div class="rail"></div><div class="ab" id="ab"></div><div class="fill" id="fill"></div>
+      <div class="h a" id="ha">A</div><div class="h b" id="hb">B</div>
+    </div>
+    <div class="row">
+      <button class="btn" id="setA">A</button>
+      <button class="btn" id="setB">B</button>
+      <button class="btn on" id="loopAB">🔁 A-B</button>
+      <button class="btn big" id="playBtn">⏸</button>
+      <div class="spacer"></div>
+      <div class="reps"><div class="big" id="repCount">0</div><div class="obj">objectif : 5 répétitions</div></div>
+    </div>
+    <div class="mkbar">
+      <span class="mk" data-t="0.1">Début du pas</span><span class="mk" data-t="0.45">Transfert de poids</span><span class="mk" data-t="0.75">Fin du pas</span>
+    </div>
+  </div>
+  <div class="summary" id="summary">
+    <h2>🎉 Séance terminée !</h2>
+    <p id="sumTxt">5 répétitions bouclées sur « Le pas qui résiste ».<br>Dernier ralenti : 0.5× → prêt pour 1× au prochain cours.</p>
+    <button class="cta" onclick="location.href='05-atelier-rapide.html'">▶ Vidéo suivante de la séance</button>
+  </div>
+
+  <div class="uxnote" id="ux">
+    <button class="close" onclick="document.getElementById('ux').classList.remove('open')">✕ Fermer</button>
+    <h3>💡 Note UX — Atelier · Variant C « séance structurée »</h3>
+    <p><b>Scénario visé :</b> « Je travaille UN passage difficile avant le cours : boucle A-B sur l'extrait, 5 répétitions, puis je passe à la suite. »</p>
+    <p><b>Critique des variants A/B :</b> la boucle y est globale (toute la vidéo) — on perd du temps à revoir les parties faciles. Aucun objectif de répétitions : la séance n'a ni début ni fin mesurable, on s'arrête « au feeling ».</p>
+    <p><b>Justification des choix :</b></p>
+    <ul>
+      <li><b>Boucle A-B directement sur la timeline</b> : poser A et B en deux taps, la zone se boucle. L'entraînement cible l'extrait, pas toute la vidéo.</li>
+      <li><b>Compteur de répétitions + objectif (5×)</b> : chaque retour au point A incrémente le compteur. Fin de séance déclenchée automatiquement → écran récapitulatif avec lien vers la vidéo suivante (chaînage vers le variant B).</li>
+      <li><b>Marqueurs nommés</b> sous la timeline : sauter à « transfert de poids » sans scrubber.</li>
+      <li><b>Vitesses en haut</b> : passer de 0.5× à 1× quand le pas est maîtrisé.</li>
+    </ul>
+  </div>
+</div>
+<script>
+const vid=document.getElementById('vid');
+const top=document.getElementById('top'),bottom=document.getElementById('bottom');
+const fill=document.getElementById('fill'),ab=document.getElementById('ab'),ha=document.getElementById('ha'),hb=document.getElementById('hb'),zone=document.getElementById('zone');
+const loopAB=document.getElementById('loopAB'),repCount=document.getElementById('repCount'),summary=document.getElementById('summary');
+const OBJECTIF=5;let A=null,B=null,reps=0,lastT=0;
+let uiTimer;
+function ui(show){top.classList.toggle('hide',!show);bottom.classList.toggle('hide',!show);clearTimeout(uiTimer);if(show&&!vid.paused)uiTimer=setTimeout(()=>ui(false),3500);}
+document.getElementById('phone').addEventListener('click',e=>{if(e.target.closest('button')||e.target.closest('.uxnote')||e.target.closest('.mk')||e.target.closest('.summary')||e.target.closest('.abzone'))return;vid.paused?vid.play():vid.pause();ui(true);});
+document.getElementById('playBtn').onclick=()=>vid.paused?vid.play():vid.pause();
+vid.addEventListener('play',()=>{document.getElementById('playBtn').textContent='⏸';ui(true);});
+vid.addEventListener('pause',()=>{document.getElementById('playBtn').textContent='▶';ui(true);});
+top.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;vid.playbackRate=+b.dataset.s;top.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('on',x===b));});
+document.getElementById('setA').onclick=()=>{A=vid.currentTime;ha.style.display='flex';ha.style.left=(A/vid.duration*100)+'%';majAB();};
+document.getElementById('setB').onclick=()=>{B=vid.currentTime;hb.style.display='flex';hb.style.left=(B/vid.duration*100)+'%';majAB();};
+function majAB(){if(A!==null&&B!==null&&B>A){ab.style.display='block';ab.style.left=(A/vid.duration*100)+'%';ab.style.width=((B-A)/vid.duration*100)+'%';}else ab.style.display='none';}
+loopAB.onclick=()=>{loopAB.classList.toggle('on');if(!loopAB.classList.contains('on')){A=B=null;ab.style.display='none';ha.style.display='none';hb.style.display='none';}};
+vid.addEventListener('timeupdate',()=>{
+  if(!vid.duration)return;
+  fill.style.width=(vid.currentTime/vid.duration*100)+'%';
+  if(loopAB.classList.contains('on')&&A!==null&&B!==null){
+    if(vid.currentTime>=B){vid.currentTime=A;reps++;repCount.textContent=reps;if(reps>=OBJECTIF){document.getElementById('sumTxt').innerHTML=`${reps} répétitions bouclées sur « Le pas qui résiste ».<br>Dernier ralenti : ${vid.playbackRate}× → prêt pour 1× au prochain cours.`;summary.classList.add('open');vid.pause();}}
+    else if(vid.currentTime<A){vid.currentTime=A;}
+  }
+});
+zone.addEventListener('click',e=>{const r=zone.getBoundingClientRect();vid.currentTime=(e.clientX-r.left)/r.width*vid.duration;});
+document.querySelectorAll('.mk').forEach(m=>m.onclick=()=>{vid.currentTime=+m.dataset.t*vid.duration;vid.play();});
+vid.play();
+</script>
+</body>
+</html>
