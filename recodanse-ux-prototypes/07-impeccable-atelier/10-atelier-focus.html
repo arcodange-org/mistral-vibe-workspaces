@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>10 — Atelier · Variant E « Focus » · ReCoDanse</title>
+<style>
+  :root{--bg:#0b0b10;--surface:#15151d;--line:#26262f;--txt:#f4f2f4;--muted:#c9a7b1;--accent:#ff5c7a;--accent-ink:#2a0d15;--accent2:#8b5cf6;--ok:#34d399}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+  body{background:#000;display:flex;justify-content:center}
+  .phone{width:100%;max-width:390px;height:100dvh;position:relative;background:var(--bg);overflow:hidden;color:var(--txt)}
+  video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+  .scrim-top{position:absolute;top:0;left:0;right:0;height:120px;background:linear-gradient(rgba(11,11,16,.85),transparent);pointer-events:none}
+  .scrim-bot{position:absolute;bottom:0;left:0;right:0;height:180px;background:linear-gradient(transparent,rgba(11,11,16,.92));pointer-events:none}
+  .top{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:8px;padding:48px 16px 8px;z-index:5;transition:opacity .24s cubic-bezier(.16,1,.3,1),transform .24s cubic-bezier(.16,1,.3,1)}
+  .top.hide{opacity:0;transform:translateY(-8px);pointer-events:none}
+  .iconbtn{width:44px;height:44px;border-radius:50%;border:none;background:rgba(21,21,29,.7);color:var(--txt);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+  .iconbtn:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+  .ttl{flex:1;min-width:0}
+  .ttl .n{font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ttl .c{font-size:12px;color:var(--muted);margin-top:2px}
+  .center{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .center .playbig{width:76px;height:76px;border-radius:50%;background:rgba(21,21,29,.72);display:none;align-items:center;justify-content:center;color:#fff}
+  .center.paused .playbig{display:flex}
+  .bottom{position:absolute;left:0;right:0;bottom:0;z-index:6;padding:12px 16px calc(14px + env(safe-area-inset-bottom));transition:opacity .24s cubic-bezier(.16,1,.3,1),transform .24s cubic-bezier(.16,1,.3,1)}
+  .bottom.hide{opacity:0;transform:translateY(8px);pointer-events:none}
+  .transport{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+  .tp{width:52px;height:52px;border-radius:50%;border:none;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+  .tp:focus-visible,.seg button:focus-visible,.iconbtn2:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+  .seg{display:flex;background:#0f0f15;border:1px solid var(--line);border-radius:999px;padding:3px;flex:1}
+  .seg button{flex:1;min-height:44px;border:none;background:transparent;color:var(--muted);border-radius:999px;font-size:13px;font-weight:600;cursor:pointer}
+  .seg button.on{background:var(--accent2);color:#fff}
+  .iconbtn2{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--txt);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+  .iconbtn2.on{background:var(--accent2);border-color:var(--accent2);color:#fff}
+  .prog{height:4px;border-radius:2px;background:#26262f;margin:0 16px 10px;position:relative}
+  .prog i{position:absolute;left:0;top:0;bottom:0;width:34%;background:var(--accent);border-radius:2px}
+  .uxnote{position:absolute;inset:0;background:rgba(11,11,16,.97);z-index:50;padding:56px 24px;display:none;overflow-y:auto}
+  .uxnote.open{display:block}
+  .uxnote h3{font-size:18px;margin-bottom:12px;color:var(--accent)}
+  .uxnote h4{font-size:14px;margin:14px 0 6px;color:var(--txt)}
+  .uxnote p,.uxnote li{font-size:13.5px;line-height:1.6;color:#ddd6da;margin-bottom:8px}
+  .uxnote ul{padding-left:18px}
+  .uxnote .close{position:sticky;top:0;float:right;background:var(--surface);border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:8px 14px;font-size:13px;cursor:pointer;min-height:44px}
+  @media (prefers-reduced-motion:reduce){.top,.bottom{transition:none}}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+  <video id="vid" playsinline preload="auto" src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"></video>
+  <div class="scrim-top"></div><div class="scrim-bot"></div>
+  <div class="top" id="top">
+    <button class="iconbtn" aria-label="Retour" onclick="location.href='../02-mes-passages/02-mes-passages.html'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="ttl"><div class="n">Enchufla + tour à droite</div><div class="c">Cours du jeudi · Salsa · 0:48</div></div>
+    <button class="iconbtn" aria-label="Note UX" onclick="document.getElementById('ux').classList.add('open')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.5" fill="currentColor"/></svg></button>
+  </div>
+  <div class="center paused" id="center"><div class="playbig"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div></div>
+  <div class="bottom" id="bottom">
+    <div class="prog"><i id="progFill"></i></div>
+    <div class="transport">
+      <button class="tp" id="playBtn" aria-label="Lecture / pause"><svg id="playIco" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+      <div class="seg" role="group" aria-label="Vitesse de lecture">
+        <button data-s="0.5" class="on">0.5×</button><button data-s="0.75">0.75×</button><button data-s="1">1×</button>
+      </div>
+      <button class="iconbtn2 on" id="loopBtn" aria-label="Boucle" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 014-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 01-4 4H3"/></svg></button>
+      <button class="iconbtn2" id="abBtn" aria-label="Boucle A-B"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6v12M4 6h3M4 18h3"/><path d="M20 6v12M20 6h-3M20 18h-3"/><path d="M7 12h10"/></svg></button>
+    </div>
+  </div>
+
+  <div class="uxnote" id="ux">
+    <button class="close" onclick="document.getElementById('ux').classList.remove('open')">Fermer</button>
+    <h3>Variant E « Focus » — atelier minimal (skill impeccable, mode Operate)</h3>
+    <h4>Justification</h4>
+    <ul>
+      <li><b>Charge cognitive minimale</b> (rubric : ≤4 choix à un point de décision) : une barre de transport unique = lecture, vitesse (1 contrôle segmenté), boucle, A-B. Le reste est en divulgation progressive.</li>
+      <li><b>Le chrome s'efface en lecture</b> (un seul moment de motion scénarisé, ease-out exponentiel 240 ms, <code>prefers-reduced-motion</code> respecté) : la vidéo occupe tout le cadre.</li>
+      <li><b>Sol technique conforme au craft-floor</b> : cibles ≥ 44 px, icônes SVG un seul jeu (trait 1.8), contraste AA (encre <code>#2a0d15</code> sur corail), focus clavier visible, labels aria sur chaque contrôle.</li>
+    </ul>
+    <h4>Critique constructive</h4>
+    <ul>
+      <li>La zone de tap centrale plein écran peut provoquer des pauses involontaires en dansant près du téléphone — un délai de confirmation ou une zone morte est à étudier.</li>
+      <li>« Boucle A-B » sans marqueurs posés n'a pas de sens affiché : le variant suppose les marqueurs posés ailleurs (écran 06). Ce chaînage doit être rendu visible (ex. pastille « A-B actif »).</li>
+      <li>Le contrôle de vitesse à 3 options occupe beaucoup de place pour une action secondaire du persona pressé — un appui cyclique sur une pastille aurait été plus compact, au prix de la découverte.</li>
+    </ul>
+  </div>
+</div>
+<script>
+const vid=document.getElementById('vid'),top=document.getElementById('top'),bottom=document.getElementById('bottom'),center=document.getElementById('center'),playBtn=document.getElementById('playBtn'),playIco=document.getElementById('playIco'),progFill=document.getElementById('progFill');
+vid.loop=true;
+let uiTimer;
+function ui(show){top.classList.toggle('hide',!show);bottom.classList.toggle('hide',!show);clearTimeout(uiTimer);if(show&&!vid.paused)uiTimer=setTimeout(()=>ui(false),3200);}
+function ico(p){playIco.innerHTML=`<path d="${p}"/>`;}
+center.onclick=()=>{vid.paused?vid.play():vid.pause();};
+playBtn.onclick=()=>{vid.paused?vid.play():vid.pause();};
+vid.addEventListener('play',()=>{center.classList.remove('paused');ico('M6 5h4v14H6zM14 5h4v14h-4z');ui(true);});
+vid.addEventListener('pause',()=>{center.classList.add('paused');ico('M8 5v14l11-7z');ui(true);});
+vid.addEventListener('timeupdate',()=>{if(vid.duration)progFill.style.width=(vid.currentTime/vid.duration*100)+'%';});
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.seg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');vid.playbackRate=+b.dataset.s;});
+document.getElementById('loopBtn').onclick=e=>{const on=e.currentTarget.classList.toggle('on');vid.loop=on;e.currentTarget.setAttribute('aria-pressed',on);};
+document.getElementById('abBtn').onclick=e=>e.currentTarget.classList.toggle('on');
+document.getElementById('phone').addEventListener('click',e=>{if(e.target.closest('button')||e.target.closest('.uxnote')||e.target.closest('.seg'))return;ui(true);});
+</script>
+</body>
+</html>

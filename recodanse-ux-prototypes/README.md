@@ -10,5 +10,6 @@ Maquettes HTML fonctionnelles (format mobile 390 px) après audit de recodanse.f
 | [`04-atelier/`](04-atelier/README.md) | Atelier de danse / entraînement | A classique · B rapide (file de séance plein écran) · C séance A-B · D guidé (self-cam, paliers) |
 | [`05-compte/`](05-compte/README.md) | Compte · Stockage | Libération d'espace guidée (copie cloud vérifiée) |
 | [`06-partage/`](06-partage/README.md) | Partage d'un passage | Lien extrait A-B + vitesse, envoyé à un contact/groupe |
+| [`07-impeccable-atelier/`](07-impeccable-atelier/README.md) | Atelier — 4 variants « impeccable » | E Focus · F Studio · G Plein cadre · H Labo (skill pbakaus/impeccable) |
 
-Ouvrir `index.html` comme point d'entrée. Docs : [audit.md](audit.md) · [ux-scenarios.md](ux-scenarios.md) (7 scénarios + diagrammes Mermaid) · [plan-taches.md](plan-taches.md) (boucle de critique auto-génératrice).
+Ouvrir `index.html` comme point d'entrée. Docs : [audit.md](audit.md) · [ux-scenarios.md](ux-scenarios.md) (7 scénarios + diagrammes Mermaid) · [plan-taches.md](plan-taches.md) (boucle de critique auto-génératrice) · [design-impeccable.md](design-impeccable.md) (tokens, skill impeccable) · [critique-impeccable.md](critique-impeccable.md) (rapport de critique rubric).
