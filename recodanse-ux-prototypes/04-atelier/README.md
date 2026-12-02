@@ -24,4 +24,4 @@ Boucle A-B posée sur la timeline, marqueurs nommés, **compteur de répétition
 
 ![Variant D guidé](07d-atelier-guide.gif)
 
-Scénario non couvert par la bêta : compte à rebours 3-2-1, **paliers guidés 0.5→0.75→1×**, self-cam en vignette, mode miroir, enregistrement de sa propre reprise (REC).
+Scénario non couvert par la bêta : compte à rebours 3-2-1, **paliers guidés 0.5→0.75→1×**, self-cam en vignette (avec demande de permission caméra à la 1re activation), mode miroir, enregistrement de sa propre reprise (REC).

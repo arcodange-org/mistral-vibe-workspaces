@@ -25,17 +25,21 @@ Règles du plan :
   - [x] **T8.1 Accessibilité** : pills de vitesse à 30–32 px (< seuil 44 px) et tags à 10.5 px → cibles passées à min-height 44 px dans 05/06/07.
   - [x] **T8.2 Conflit de gestes variant B** : boutons ‹ › permanents proches de la zone de tap play/pause → boutons réduits/arrondis + `aria-label` ajoutés.
   - [x] **T8.3 État hors-ligne** : aucune maquette ne couvrait la révision sans réseau (métro) → badge « 📶 hors ligne · cache » ajouté au HUD du variant B (05), réactif aux événements online/offline.
-  - [ ] **T8.4 Maquettes manquantes** : scénarios 6 (compte/stockage/libération d'espace) et 7 (partage social d'un passage A-B) documentés mais sans écran → maquettes `08-compte-stockage.html` et `09-partage.html` à produire.
-  - [ ] **T8.5 Permissions caméra** : le self-cam du variant D (07) suppose la permission accordée → ajouter un écran/état de demande de permission caméra.
+  - [x] **T8.4 Maquettes manquantes** : scénarios 6 (compte/stockage/libération d'espace) et 7 (partage social d'un passage A-B) documentés mais sans écran → maquettes `08-compte-stockage.html` et `09-partage.html` à produire.
+  - [x] **T8.5 Permissions caméra** : le self-cam du variant D (07) suppose la permission accordée → ajouter un écran/état de demande de permission caméra.
 - [x] T9. Corrections T8.1–T8.3 appliquées (itération n°1) ; re-vérification syntaxe JS effectuée.
-- [ ] T10. Nouvelle passe de critique (T8bis) après production de T8.4/T8.5 → générera T10.x…
-- [ ] T11. Itération n°2 (voire plus) jusqu'à satisfaction
+- [x] T10. Nouvelle passe de critique (T8bis) après production de T8.4/T8.5 :
+  - [x] **T10.1** : dans `09-partage.html`, le bouton ✕ appelait `history.back()` (sans effet en ouverture directe du fichier) → remplacé par un lien vers l'atelier (06).
+  - [x] **T10.2** : état permission caméra de T8.5 vérifié dans `07` (modale « Autoriser / Plus tard », self-cam activée seulement après autorisation, toast si « Plus tard ») → conforme.
+  - [x] Aucun autre défaut bloquant sur 08/09 (syntaxe JS vérifiée, liens internes OK, cibles tactiles ≥ 44 px).
+- [x] T11. Itération n°2 réalisée : aucun défaut bloquant restant → la boucle de critique se termine ici.
 
 ## Phase 4 — Vérification finale
-- [ ] T12. Vérifier tous les fichiers (liens, JS sans erreur, format 390 px), mettre à jour `index.html`
-- [ ] T13. Relire `audit.md` + `ux-scenarios.md` : cohérence avec les maquettes finales
+- [x] T12. Vérification de tous les fichiers (`node --check` sur chaque script inline, liens internes résolus, format 390 px), `index.html` mis à jour avec les écrans 5 et 6
+- [x] T13. Relire `audit.md` + `ux-scenarios.md` : scénarios 3/6/7 et table récapitulative alignés sur les maquettes finales
 
 ## Historique des itérations de critique
 | Itération | Défauts trouvés (T8.x) | Corrections appliquées | Statut |
 |---|---|---|---|
 | 1 | T8.1 cibles < 44 px · T8.2 conflit ‹ ›/tap · T8.3 pas d'état hors-ligne · T8.4/T8.5 maquettes manquantes | T8.1–T8.3 corrigés dans 05/06/07 (pills 44 px, aria-labels, badge hors-ligne) | T8.4 et T8.5 restent ouverts → reboucle T10 |
+| 2 | T8.4 → 08/09 produits · T8.5 → modale permission caméra dans 07 · T10.1 bouton ✕ sans effet en ouverture directe (09) · T10.2 état permission à vérifier (07) | T8.4 : `05-compte/08-compte-stockage.html` + `06-partage/09-partage.html` · T8.5 : modale « Autoriser / Plus tard » dans 07 · T10.1 corrigé (lien vers atelier 06) · T10.2 conforme | Aucun défaut bloquant → fin de boucle (T11) |

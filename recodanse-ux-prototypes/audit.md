@@ -34,4 +34,6 @@ ReCoDanse est une app web mobile-first destinée aux danseuses/danseurs qui **fi
 - `03-mes-cours-calendrier.html` — calendrier des cours avec vidéos de séance
 - `04-atelier-classique.html` — Variant A : lecteur plein écran « standard »
 - `05-atelier-rapide.html` — Variant B : file de séance, changement de vidéo **sans quitter le plein écran**
-- `06-atelier-seance.html` — Variant C : boucle A-B, marqueurs, compteur de répétitions
+- `07-atelier-guide.html` — Variant D : compte à rebours, paliers 0.5→0.75→1×, self-cam (permission caméra demandée), miroir, REC
+- `08-compte-stockage.html` — Compte / stockage : copie cloud vérifiée, liste « supprimable en sécurité », l'app ne supprime rien
+- `09-partage.html` — Partage d'un passage : lien avec extrait A-B + vitesse, envoyé à un contact ou groupe

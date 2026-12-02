@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>09 — Partager un passage · ReCoDanse</title>
+<style>
+  :root{--bg:#0e0e12;--card:#1a1a22;--line:#2a2a35;--txt:#f2f2f5;--muted:#9a9aa6;--accent:#ff5c7a;--accent2:#8b5cf6;--ok:#34d399}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,'Segoe UI',Roboto,sans-serif}
+  body{background:#000;display:flex;justify-content:center}
+  .phone{width:100%;max-width:390px;height:100dvh;position:relative;background:linear-gradient(160deg,#17131f,#0e0e12);color:var(--txt);display:flex;flex-direction:column;overflow:hidden}
+  .backdrop{position:absolute;inset:0;background:radial-gradient(120% 60% at 50% 0%,rgba(139,92,246,.18),transparent 60%);pointer-events:none}
+  header{padding:52px 20px 8px;display:flex;align-items:center;gap:10px;position:relative}
+  header h1{font-size:20px;flex:1}
+  header .x{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:15px;cursor:pointer}
+  main{flex:1;overflow-y:auto;padding:4px 20px 20px;position:relative}
+  .passage{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:16px}
+  .passage .n{font-weight:700;font-size:16px}
+  .passage .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .chip{font-size:11.5px;background:#2a2a3a;color:var(--accent2);border-radius:14px;padding:4px 10px;font-weight:600}
+  .chip.ab{color:var(--accent)}
+  .abbar{height:8px;border-radius:5px;background:#2a2a35;margin-top:12px;position:relative;overflow:hidden}
+  .abbar i{position:absolute;top:0;bottom:0;left:20%;width:38%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:5px}
+  .abbar b{position:absolute;top:-3px;font-size:9px;color:#fff}
+  .abbar .a{left:20%}.abbar .b{left:56%}
+  h2.sec{font-size:13px;color:var(--accent2);text-transform:uppercase;letter-spacing:.8px;margin:6px 0 10px}
+  .contact{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}
+  .avatar{width:44px;height:44px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:#fff}
+  .contact .m{flex:1;min-width:0}
+  .contact .n{font-weight:600;font-size:14.5px}
+  .contact .s{color:var(--muted);font-size:12px;margin-top:2px}
+  .radio{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);flex-shrink:0;position:relative}
+  .contact.sel .radio{border-color:var(--accent)}
+  .contact.sel .radio::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--accent)}
+  .cta{position:sticky;bottom:0;margin:8px 20px calc(14px + env(safe-area-inset-bottom));background:var(--accent);color:#fff;border:none;border-radius:14px;min-height:52px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(255,92,122,.35);z-index:5}
+  .cta:disabled{background:#3a3a46;color:var(--muted);box-shadow:none}
+  .sent{display:none;margin:0 20px calc(14px + env(safe-area-inset-bottom));background:rgba(52,211,153,.12);border:1px solid var(--ok);color:var(--ok);border-radius:14px;padding:14px 16px;font-size:13.5px;line-height:1.55}
+  .sent.show{display:block}
+  .linkrow{display:flex;gap:8px;margin-top:14px}
+  .linkrow code{flex:1;background:#14141c;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .linkrow button{border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:10px;padding:0 14px;font-size:12.5px;font-weight:700;cursor:pointer;min-height:40px}
+  .uxnote{position:absolute;inset:0;background:rgba(10,10,14,.96);z-index:50;padding:56px 24px;display:none;overflow-y:auto}
+  .uxnote.open{display:block}
+  .uxnote h3{font-size:18px;margin-bottom:12px;color:var(--accent)}
+  .uxnote p,.uxnote li{font-size:13.5px;line-height:1.6;color:#d8d8e0;margin-bottom:10px}
+  .uxnote ul{padding-left:18px}
+  .uxnote .close{position:sticky;top:0;float:right;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:20px;padding:8px 14px;font-size:13px;cursor:pointer}
+  .fab-note{position:absolute;top:52px;right:64px;z-index:40;width:34px;height:34px;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--accent);font-size:16px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="backdrop"></div>
+  <button class="fab-note" onclick="document.getElementById('ux').classList.add('open')">💡</button>
+  <header><h1>Partager ce passage</h1><button class="x" onclick="location.href='../04-atelier/06-atelier-seance.html'">✕</button></header>
+  <main>
+    <div class="passage">
+      <div class="n">Enchufla + tour à droite</div>
+      <div class="meta"><span class="chip ab">🔁 extrait A-B · 0:12 → 0:31</span><span class="chip">0.5×</span><span class="chip">Cours du jeudi · Salsa</span></div>
+      <div class="abbar"><i></i><b class="a">A</b><b class="b">B</b></div>
+    </div>
+    <h2 class="sec">Envoyer à</h2>
+    <div id="contacts">
+      <div class="contact" onclick="pick(this)"><div class="avatar" style="background:#8b5cf6">L</div><div class="m"><div class="n">Léa — partenaire de danse</div><div class="s">Dernier partage : hier</div></div><div class="radio"></div></div>
+      <div class="contact" onclick="pick(this)"><div class="avatar" style="background:#ff5c7a">C</div><div class="m"><div class="n">Cours jeudi · Salsa (groupe)</div><div class="s">4 membres</div></div><div class="radio"></div></div>
+      <div class="contact" onclick="pick(this)"><div class="avatar" style="background:#34d399">M</div><div class="m"><div class="n">Marco</div><div class="s">Vu en ligne maintenant</div></div><div class="radio"></div></div>
+    </div>
+    <div class="linkrow"><code>recodanse.fr/p/8f3k2 · extrait A-B · 0.5×</code><button onclick="copier(this)">Copier le lien</button></div>
+  </main>
+  <button class="cta" id="send" disabled onclick="envoyer()">Choisir un destinataire</button>
+  <div class="sent" id="sent">✅ <b>Lien envoyé.</b> Le destinataire ouvre le <b>même extrait A-B</b> (0:12 → 0:31) à la <b>même vitesse 0.5×</b> — vous pouvez réviser ensemble à distance.</div>
+
+  <div class="uxnote" id="ux">
+    <button class="close" onclick="document.getElementById('ux').classList.remove('open')">✕ Fermer</button>
+    <h3>💡 Note UX — Partage d'un passage (scénario 7)</h3>
+    <p><b>Scénario visé (béta : partie sociale « en construction ») :</b> « Je partage un passage à mon partenaire de danse » — il reçoit un lien qui ouvre le même extrait A-B, à la même vitesse, pour réviser ensemble à distance.</p>
+    <p><b>Critique :</b> la béta ne couvre pas le partage. Le risque d'un partage « brut » (toute la vidéo) : le partenaire perd le passage utile au milieu d'un cours de 1 h. Le lien doit embarquer <b>le contexte de révision</b> : extrait A-B + vitesse de ralenti.</p>
+    <p><b>Justification des choix :</b></p>
+    <ul>
+      <li><b>Le lien embarque l'extrait A-B + la vitesse</b>, pas seulement la vidéo : qui reçoit le lien reprend exactement là où la révision porte.</li>
+      <li><b>Récap visuel du passage partagé</b> (nom, plage A-B sur une mini-timeline, 0.5×) avant d'envoyer : on voit ce qu'on partage.</li>
+      <li><b>Destinataires = contacts + groupes de cours</b> : le partage sert la révision à deux, pas la viralité.</li>
+      <li><b>« Copier le lien »</b> en plus de l'envoi direct : partage par message à quelqu'un hors de l'app.</li>
+      <li><b>Confirmation explicite</b> après envoi : on sait ce que le destinataire va voir.</li>
+    </ul>
+  </div>
+</div>
+<script>
+let sel=null;
+function pick(el){
+  document.querySelectorAll('.contact').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');sel=el.querySelector('.n').textContent;
+  const b=document.getElementById('send');b.disabled=false;b.textContent='Envoyer à '+sel;
+}
+function envoyer(){
+  document.getElementById('send').style.display='none';
+  document.getElementById('sent').classList.add('show');
+}
+function copier(btn){btn.textContent='✓ Copié';setTimeout(()=>btn.textContent='Copier le lien',1500);}
+</script>
+</body>
+</html>

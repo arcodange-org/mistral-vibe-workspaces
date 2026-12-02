@@ -74,7 +74,7 @@ sequenceDiagram
 1. U choisit « Combo 8 temps » dans Mes cours (mar. 11, Hip-hop).
 2. U ouvre l'ATL Variant D et tape « ▶ Lancer l'entraînement guidé ».
 3. Compte à rebours 3-2-1, puis lecture à **0.5×** (palier 1/3).
-4. U active **Self-cam** (vignette caméra frontale) et **🪞 Miroir** pour danser « en face ».
+4. U active **Self-cam** : l'app demande d'abord la **permission caméra** (état « Autoriser / Plus tard » dans la maquette 07), puis affiche la vignette caméra frontale ; U active aussi **🪞 Miroir** pour danser « en face ».
 5. Après 3 boucles, palier automatique **0.75×**, puis **1×** (palier 3/3).
 6. U peut appuyer sur **⏺ filmer ma reprise** pour enregistrer sa version et la comparer ensuite.
 7. Fin des 3 paliers → résumé de la séance.
@@ -88,7 +88,9 @@ sequenceDiagram
     U->>CAL: Choisit « Combo 8 temps »
     U->>ATL: « ▶ Lancer » plein écran
     ATL-->>U: Compte à rebours 3-2-1
-    U->>ATL: Active Self-cam + Miroir
+    U->>ATL: Active Self-cam
+    ATL-->>U: Demande de permission caméra (Autoriser / Plus tard)
+    U->>ATL: Autoriser + Miroir
     ATL->>CAM: Flux caméra en vignette
     loop 3 paliers (0.5× → 0.75× → 1×), 3 boucles chacun
         ATL->>ATL: Lecture en boucle, vitesse du palier
@@ -198,3 +200,5 @@ sequenceDiagram
 | Atelier B (rapide / file) | 05-atelier-rapide.html | Révision pressée plein écran (1) |
 | Atelier C (séance A-B) | 06-atelier-seance.html | Passage difficile structuré (2) |
 | Atelier D (guidé + self-cam) | 07-atelier-guide.html | Entraînement seule guidé (3) |
+| Compte / stockage | 08-compte-stockage.html | Libérer de la place en sécurité (6) |
+| Partage d'un passage | 09-partage.html | Partage extrait A-B au partenaire (7) |
