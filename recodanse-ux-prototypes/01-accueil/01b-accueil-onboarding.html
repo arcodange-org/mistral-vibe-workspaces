@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>01B — Accueil onboarding · ReCoDanse</title>
 <style>
-  :root{--bg:#0e0e12;--card:#1a1a22;--line:#2a2a35;--txt:#f2f2f5;--muted:#9a9aa6;--accent:#ff5c7a;--accent2:#8b5cf6;}
+  :root{--bg:#0e0e12;--card:#1a1a22;--line:#2a2a35;--txt:#f2f2f5;--muted:#c9a7b1;--accent:#ff5c7a;--accent-ink:#2a0d15;--accent2:#7c3aed;}
   *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,'Segoe UI',Roboto,sans-serif}
   body{background:#000;display:flex;justify-content:center}
   .phone{width:100%;max-width:390px;height:100dvh;background:var(--bg);color:var(--txt);position:relative;overflow:hidden;display:flex;flex-direction:column}
@@ -21,7 +21,7 @@
   .dots i.on{background:var(--accent);width:20px;border-radius:4px}
   .actions{padding:0 28px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
   .cta{border:none;border-radius:14px;padding:15px;font-size:16px;font-weight:700;cursor:pointer}
-  .cta.primary{background:var(--accent);color:#fff}
+  .cta.primary{background:var(--accent);color:var(--accent-ink)}
   .cta.ghost{background:var(--card);color:var(--txt);border:1px solid var(--line)}
   .fab-note{position:absolute;top:52px;left:16px;z-index:40;width:34px;height:34px;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--accent);font-size:16px;cursor:pointer}
   .uxnote{position:absolute;inset:0;background:rgba(10,10,14,.97);z-index:50;padding:56px 24px;display:none;overflow-y:auto}
@@ -30,16 +30,16 @@
   .uxnote p,.uxnote li{font-size:13.5px;line-height:1.6;color:#d8d8e0;margin-bottom:10px}
   .uxnote ul{padding-left:18px}
   .uxnote .close{position:sticky;top:0;float:right;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:20px;padding:8px 14px;font-size:13px;cursor:pointer}
-</style>
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}</style>
 </head>
 <body>
 <div class="phone">
-  <button class="fab-note" onclick="document.getElementById('ux').classList.add('open')">💡</button>
+  <button class="fab-note" onclick="document.getElementById('ux').classList.add('open')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.6" fill="currentColor" stroke="none"/></svg></button>
   <button class="skip" onclick="go(2)">Passer</button>
   <div class="slides" id="slides">
-    <div class="slide"><div class="illu">🎥</div><h2>Filme ton <span>cours</span></h2><p>Depuis la galerie de ton téléphone, en un geste. Tes vidéos de cours ne sont plus perdues.</p></div>
-    <div class="slide"><div class="illu">🏷️</div><h2>Nomme chaque <span>passage</span></h2><p>« Enchufla », « tour à droite »… Tape quelques lettres et retrouve la vidéo du cours de jeudi.</p></div>
-    <div class="slide"><div class="illu">⏪</div><h2>Ralentis, boucle, <span>progresse</span></h2><p>L'atelier de danse répète le passage difficile au ralenti, jusqu'à ce que tu le maîtrises. Essaie la démo, sans compte.</p></div>
+    <div class="slide"><div class="illu"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></div><h2>Filme ton <span>cours</span></h2><p>Depuis la galerie de ton téléphone, en un geste. Tes vidéos de cours ne sont plus perdues.</p></div>
+    <div class="slide"><div class="illu"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13l-7 7-9-9V4h7z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg></div><h2>Nomme chaque <span>passage</span></h2><p>« Enchufla », « tour à droite »… Tape quelques lettres et retrouve la vidéo du cours de jeudi.</p></div>
+    <div class="slide"><div class="illu"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5l-8 7 8 7z"/><path d="M21 5l-8 7 8 7z" opacity=".45"/></svg></div><h2>Ralentis, boucle, <span>progresse</span></h2><p>L'atelier de danse répète le passage difficile au ralenti, jusqu'à ce que tu le maîtrises. Essaie la démo, sans compte.</p></div>
   </div>
   <div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
   <div class="actions">

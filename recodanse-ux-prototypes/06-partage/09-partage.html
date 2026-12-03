@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>09 — Partager un passage · ReCoDanse</title>
 <style>
-  :root{--bg:#0e0e12;--card:#1a1a22;--line:#2a2a35;--txt:#f2f2f5;--muted:#9a9aa6;--accent:#ff5c7a;--accent2:#8b5cf6;--ok:#34d399}
+  :root{--bg:#0e0e12;--card:#1a1a22;--line:#2a2a35;--txt:#f2f2f5;--muted:#c9a7b1;--accent:#ff5c7a;--accent-ink:#2a0d15;--accent2:#7c3aed;--ok:#34d399}
   *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,'Segoe UI',Roboto,sans-serif}
   body{background:#000;display:flex;justify-content:center}
   .phone{width:100%;max-width:390px;height:100dvh;position:relative;background:linear-gradient(160deg,#17131f,#0e0e12);color:var(--txt);display:flex;flex-direction:column;overflow:hidden}
@@ -32,7 +32,7 @@
   .radio{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);flex-shrink:0;position:relative}
   .contact.sel .radio{border-color:var(--accent)}
   .contact.sel .radio::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--accent)}
-  .cta{position:sticky;bottom:0;margin:8px 20px calc(14px + env(safe-area-inset-bottom));background:var(--accent);color:#fff;border:none;border-radius:14px;min-height:52px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(255,92,122,.35);z-index:5}
+  .cta{position:sticky;bottom:0;margin:8px 20px calc(14px + env(safe-area-inset-bottom));background:var(--accent);color:var(--accent-ink);border:none;border-radius:14px;min-height:52px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(255,92,122,.35);z-index:5}
   .cta:disabled{background:#3a3a46;color:var(--muted);box-shadow:none}
   .sent{display:none;margin:0 20px calc(14px + env(safe-area-inset-bottom));background:rgba(52,211,153,.12);border:1px solid var(--ok);color:var(--ok);border-radius:14px;padding:14px 16px;font-size:13.5px;line-height:1.55}
   .sent.show{display:block}
@@ -46,12 +46,12 @@
   .uxnote ul{padding-left:18px}
   .uxnote .close{position:sticky;top:0;float:right;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:20px;padding:8px 14px;font-size:13px;cursor:pointer}
   .fab-note{position:absolute;top:52px;right:64px;z-index:40;width:34px;height:34px;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--accent);font-size:16px;cursor:pointer}
-</style>
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}</style>
 </head>
 <body>
 <div class="phone">
   <div class="backdrop"></div>
-  <button class="fab-note" onclick="document.getElementById('ux').classList.add('open')">💡</button>
+  <button class="fab-note" onclick="document.getElementById('ux').classList.add('open')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.6" fill="currentColor" stroke="none"/></svg></button>
   <header><h1>Partager ce passage</h1><button class="x" onclick="location.href='../04-atelier/06-atelier-seance.html'">✕</button></header>
   <main>
     <div class="passage">

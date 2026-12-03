@@ -44,6 +44,7 @@ Règles du plan :
 - [x] T16. **4 variants** de l'atelier produits dans `07-impeccable-atelier/` : E Focus (10) · F Studio (11) · G Plein cadre (12) · H Labo (13), chacun avec justification + critique constructive en panneau « Note UX ».
 - [x] T17. Critique rubric complète (Nielsen 0–4, charge cognitive, personae Alex/Jordan/Sam/Casey, findings P0–P3) → `critique-impeccable.md` (bannière DEGRADED mono-contexte).
 - [x] T18. `index.html` + README racine + docs mis à jour ; vérification JS/liens de tous les fichiers.
+- [x] T19. **Rétrofit 01–09** sur le système SVG/AA (décision utilisateur : unifier plutôt que tester G d'abord) : icônes SVG uniques, `--accent-ink` sur accent, `--accent2` assombri (#7c3aed), `--muted` teinté, focus-visible + reduced-motion globaux → F1/F2/F3/F6 corrigés.
 
 ## Historique des itérations de critique
 | Itération | Défauts trouvés (T8.x) | Corrections appliquées | Statut |
@@ -51,3 +52,4 @@ Règles du plan :
 | 1 | T8.1 cibles < 44 px · T8.2 conflit ‹ ›/tap · T8.3 pas d'état hors-ligne · T8.4/T8.5 maquettes manquantes | T8.1–T8.3 corrigés dans 05/06/07 (pills 44 px, aria-labels, badge hors-ligne) | T8.4 et T8.5 restent ouverts → reboucle T10 |
 | 2 | T8.4 → 08/09 produits · T8.5 → modale permission caméra dans 07 · T10.1 bouton ✕ sans effet en ouverture directe (09) · T10.2 état permission à vérifier (07) | T8.4 : `05-compte/08-compte-stockage.html` + `06-partage/09-partage.html` · T8.5 : modale « Autoriser / Plus tard » dans 07 · T10.1 corrigé (lien vers atelier 06) · T10.2 conforme | Aucun défaut bloquant → fin de boucle (T11) |
 | 3 | Application skill impeccable : F1 icônes emoji incohérentes (P1) · F2 contraste blanc/#ff5c7a = 2,97:1 (P1) · F3 secondaire gris non teinté (P2) · F4 09 figé après envoi (P2) · F5 scrubber 4 px (P3) · F6 focus/reduced-motion manquants (P3) | 4 variants 10–13 avec SVG unique, encre AA sur accent, muted teinté, focus-visible, reduced-motion → `critique-impeccable.md` + `design-impeccable.md` | 01–09 non rétrofittés (décision produit ouverte, question 2 du rapport) |
+| 4 | Décision utilisateur : unifier 01–09 (P1 AA non négociables) plutôt que valider G d'abord | Rétrofit mécanique des 12 maquettes 01–09 (T19) : SVG unique, accent-ink, accent2 #7c3aed, muted teinté, focus/reduced-motion | F1/F2/F3/F6 clos ; F4/F5 ouverts (itération suivante si besoin) ; G à valider en test utilisateur |

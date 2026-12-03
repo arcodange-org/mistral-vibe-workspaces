@@ -16,7 +16,7 @@
 | 8 | Design minimaliste | 3 | 4 | barres de contrôle denses mais justifiées en mode Operate |
 | 9 | Reconnaissance/diagnostic des erreurs | 2 | 3 | peu d'états d'erreur (hors-ligne, permission caméra OK sur 07) |
 | 10 | Aide et documentation | 3 | 3 | panneaux « Note UX » originaux ; pas d'aide contextuelle in-app |
-| **Total** | | **27/40** | **35/40** | bande « bon, perfectible » → « solide » |
+| **Total** | | **27/40 → ~32/40 après rétrofit** | **35/40** | F1/F2/F3/F6 corrigés sur 01–09 (rétrofit SVG/AA, itération 4) |
 
 ## Charge cognitive (checklist critique-rubric)
 
@@ -26,12 +26,12 @@
 
 ## Findings (sévérité P0–P3)
 
-- **[F1 · P1 · heuristique 4]** Icônes : les écrans 01–09 utilisent des emoji (💡 ▶ ☁️ 🔁) comme système d'icônes, incohérent avec un trait unique ; le craft-floor l'interdit comme substitut. **Fix** : jeu SVG inline unique (fait dans 10–13).
-- **[F2 · P1 · accessibilité]** Contraste : texte blanc sur accent `#ff5c7a` ≈ **2,97:1** (échec AA 4.5:1) sur les boutons primaires de 01–07. **Fix** : encre `#2a0d15` sur accent (appliqué dans 10–13).
-- **[F3 · P2 · heuristique 8]** Texte secondaire gris neutre (`#9a9aa6`) sur fond sombre dans 01–09 ; le craft-floor impose de teinter le secondaire de la teinte dominante. **Fix** : `--muted:#c9a7b1` (10–13).
+- **[F1 · P1 · heuristique 4] ✅ CORRIGÉ (rétrofit)** Icônes : les écrans 01–09 utilisaient des emoji (💡 ▶ ☁️ 🔁 📶) comme système d'icônes. **Fix appliqué** : jeu SVG inline unique (trait 1.8) sur nav, transport, badges, vignettes, onboarding — dans 01–09 comme dans 10–13. Des emoji textuels subsistent dans la prose (ex. 🔍 dans un placeholder, 🎉 dans un récap) : ce sont des étiquettes de texte, pas des icônes.
+- **[F2 · P1 · accessibilité] ✅ CORRIGÉ (rétrofit)** Contraste : texte blanc sur accent `#ff5c7a` ≈ **2,97:1** (échec AA 4.5:1) sur les boutons primaires de 01–07. **Fix appliqué** : encre `--accent-ink:#2a0d15` (6,05:1) sur toutes les surfaces `--accent`, et `--accent2` assombri `#8b5cf6 → #7c3aed` (blanc dessus : 5,7:1).
+- **[F3 · P2 · heuristique 8] ✅ CORRIGÉ (rétrofit)** Texte secondaire gris neutre (`#9a9aa6` / `#b9b9c4`) sur fond sombre dans 01–09. **Fix appliqué** : `--muted:#c9a7b1` teinté corail partout (9,02:1 sur fond).
 - **[F4 · P2 · heuristique 1]** 09 (partage) : après envoi, le CTA disparaît sans état alternatif — l'utilisateur expert ne peut pas renvoyer. **Fix** : garder un « Renvoyer ».
 - **[F5 · P3 · persona Casey]** Cibles tactiles : globalement ≥ 44 px (T8.1), mais le scrubber de 11 a un rail de 4 px (hit area 26 px compensée) — à valider au pouce.
-- **[F6 · P3 · persona Sam]** `prefers-reduced-motion` non géré dans 01–09 ; focus `:focus-visible` non stylé. **Fix** : appliqués dans 10–13.
+- **[F6 · P3 · persona Sam] ✅ CORRIGÉ (rétrofit)** `prefers-reduced-motion` et focus `:focus-visible` (contour 2 px `--accent2`) désormais globaux dans 01–13.
 
 ## Forces retenues
 
@@ -51,3 +51,7 @@
 1. Le variant G (plein cadre) sacrifie la timeline : acceptable pour la révision « rapide », ou faut-il un accès A-B même minimal ?
 2. Faut-il unifier 01–09 sur le système d'icônes SVG + contraste AA des variants 10–13 (changement de DESIGN) ?
 3. Le variant H (labo) vaut-il d'être livré tel quel à tous, ou derrière un réglage « mode expert » ?
+
+## Mise à jour — itération 4 (rétrofit 01–09)
+
+Décision prise avec l'utilisateur : **unifier 01–09 sur le système SVG/AA** des variants 10–13 (les findings P1 d'accessibilité sont non négociables), et garder le variant G tel quel en attendant des tests utilisateurs. Rétrofit appliqué mécaniquement sur les 12 maquettes 01–09 : jeu d'icônes SVG unique, `--accent-ink` sur `--accent`, `--accent2` assombri, `--muted` teinté, `:focus-visible` + `prefers-reduced-motion` globaux. Vérifications : `node --check` OK, liens OK, aucun `color:#fff` sur `var(--accent)` restant. Le compromis plein cadre de G reste une question de test utilisateur, pas de design.

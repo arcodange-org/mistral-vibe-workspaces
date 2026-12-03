@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>06 — Atelier · Variant C (séance structurée A-B) · ReCoDanse</title>
 <style>
-  :root{--txt:#fff;--muted:#b9b9c4;--accent:#ff5c7a;--accent2:#8b5cf6;--panel:rgba(16,16,22,.94)}
+  :root{--txt:#fff;--muted:#c9a7b1;--accent:#ff5c7a;--accent-ink:#2a0d15;--accent2:#7c3aed;--panel:rgba(16,16,22,.94)}
   *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
   body{background:#000;display:flex;justify-content:center}
   .phone{width:100%;max-width:390px;height:100dvh;position:relative;background:#000;overflow:hidden}
@@ -17,7 +17,7 @@
   .top .c{font-size:11.5px;color:var(--muted)}
   .pill{border:none;border-radius:20px;min-height:44px;padding:0 14px;font-size:13px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.14);color:#fff}
   .pill.on{background:var(--accent2)}
-  .pill.acc.on{background:var(--accent)}
+  .pill.acc.on{background:var(--accent);color:var(--accent-ink)}
   .bottom{position:absolute;left:0;right:0;bottom:0;z-index:6;padding:12px 14px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.88));transition:opacity .25s}
   .bottom.hide{opacity:0;pointer-events:none}
   .abzone{position:relative;height:30px;cursor:pointer}
@@ -29,7 +29,7 @@
   .row{display:flex;align-items:center;gap:9px;margin-top:12px;flex-wrap:wrap}
   .btn{background:rgba(255,255,255,.12);border:none;color:#fff;border-radius:10px;height:40px;padding:0 13px;font-size:14px;cursor:pointer}
   .btn.big{width:56px;height:56px;border-radius:50%;font-size:19px}
-  .btn.on{background:var(--accent)}
+  .btn.on{background:var(--accent);color:var(--accent-ink)}
   .spacer{flex:1}
   .reps{text-align:right}
   .reps .big{font-size:22px;font-weight:800;color:var(--accent)}
@@ -41,7 +41,7 @@
   .summary.open{display:flex}
   .summary h2{font-size:22px;margin-bottom:8px}
   .summary p{color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:20px}
-  .summary .cta{background:var(--accent);border:none;color:#fff;border-radius:14px;padding:14px 26px;font-size:15px;font-weight:700;cursor:pointer}
+  .summary .cta{background:var(--accent);border:none;color:var(--accent-ink);border-radius:14px;padding:14px 26px;font-size:15px;font-weight:700;cursor:pointer}
   .fab-note{position:absolute;top:48px;right:14px;z-index:20;width:34px;height:34px;border-radius:50%;background:rgba(18,18,24,.8);border:1px solid #333;color:var(--accent);font-size:16px;cursor:pointer}
   .uxnote{position:absolute;inset:0;background:rgba(8,8,12,.97);z-index:50;padding:56px 24px;display:none;overflow-y:auto;color:#e8e8ee}
   .uxnote.open{display:block}
@@ -49,12 +49,12 @@
   .uxnote p,.uxnote li{font-size:13.5px;line-height:1.6;margin-bottom:10px}
   .uxnote ul{padding-left:18px}
   .uxnote .close{position:sticky;top:0;float:right;background:#1c1c24;border:1px solid #333;color:#fff;border-radius:20px;padding:8px 14px;font-size:13px;cursor:pointer}
-</style>
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}</style>
 </head>
 <body>
 <div class="phone" id="phone">
   <video id="vid" playsinline preload="auto" src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"></video>
-  <button class="fab-note" onclick="document.getElementById('ux').classList.add('open')">💡</button>
+  <button class="fab-note" onclick="document.getElementById('ux').classList.add('open')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.6" fill="currentColor" stroke="none"/></svg></button>
   <div class="top" id="top">
     <div class="ttl"><div class="n">Le pas qui résiste</div><div class="c">Séance structurée · Cours du jeudi · Salsa</div></div>
     <button class="pill" data-s="0.5">0.5×</button><button class="pill" data-s="0.75">0.75×</button><button class="pill on" data-s="1">1×</button>
@@ -67,8 +67,8 @@
     <div class="row">
       <button class="btn" id="setA">A</button>
       <button class="btn" id="setB">B</button>
-      <button class="btn on" id="loopAB">🔁 A-B</button>
-      <button class="btn big" id="playBtn">⏸</button>
+      <button class="btn on" id="loopAB"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 014-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 01-4 4H3"/></svg> A-B</button>
+      <button class="btn big" id="playBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
       <div class="spacer"></div>
       <div class="reps"><div class="big" id="repCount">0</div><div class="obj">objectif : 5 répétitions</div></div>
     </div>
@@ -106,8 +106,8 @@ let uiTimer;
 function ui(show){top.classList.toggle('hide',!show);bottom.classList.toggle('hide',!show);clearTimeout(uiTimer);if(show&&!vid.paused)uiTimer=setTimeout(()=>ui(false),3500);}
 document.getElementById('phone').addEventListener('click',e=>{if(e.target.closest('button')||e.target.closest('.uxnote')||e.target.closest('.mk')||e.target.closest('.summary')||e.target.closest('.abzone'))return;vid.paused?vid.play():vid.pause();ui(true);});
 document.getElementById('playBtn').onclick=()=>vid.paused?vid.play():vid.pause();
-vid.addEventListener('play',()=>{document.getElementById('playBtn').textContent='⏸';ui(true);});
-vid.addEventListener('pause',()=>{document.getElementById('playBtn').textContent='▶';ui(true);});
+vid.addEventListener('play',()=>{document.getElementById('playBtn').innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';ui(true);});
+vid.addEventListener('pause',()=>{document.getElementById('playBtn').innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';ui(true);});
 top.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;vid.playbackRate=+b.dataset.s;top.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('on',x===b));});
 document.getElementById('setA').onclick=()=>{A=vid.currentTime;ha.style.display='flex';ha.style.left=(A/vid.duration*100)+'%';majAB();};
 document.getElementById('setB').onclick=()=>{B=vid.currentTime;hb.style.display='flex';hb.style.left=(B/vid.duration*100)+'%';majAB();};
