@@ -1,0 +1,36 @@
+name: Déploiement GitHub Pages
+
+# Site statique servi depuis la racine du dépôt : chaque dossier racine
+# (recodanse-ux-prototypes/, recodanse-paroles-musiques/,
+# recodanse-video-9gag-8-mouvements/, ...) devient une page accessible, ex. :
+# https://arcodange-org.github.io/mistral-vibe-workspaces/recodanse-video-9gag-8-mouvements/
+
+on:
+  push:
+    branches: [main, vibe/recodanse-ux-prototypes-941620]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      # Le dépôt est 100 % statique : aucun build, on publie la racine telle quelle.
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
