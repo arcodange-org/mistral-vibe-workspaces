@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ReCoDanse — 8 mouvements de la vidéo 9gag (mannequin 3D)</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: #0b0e12; color: #e8eef5; height: 100vh; display: flex; flex-direction: column;
+  }
+  header {
+    padding: 10px 16px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+    border-bottom: 1px solid #1e2630; background: #0e1218;
+  }
+  header h1 { font-size: 15px; margin: 0; font-weight: 600; }
+  header .src { font-size: 12px; color: #8fa0b3; }
+  #seconde {
+    margin-left: auto; font-variant-numeric: tabular-nums; font-weight: 700;
+    background: #1c2836; border: 1px solid #2c3b4d; padding: 3px 10px; border-radius: 999px; font-size: 13px;
+  }
+  #scene { flex: 1; width: 100%; min-height: 0; touch-action: none; cursor: grab; }
+  footer { border-top: 1px solid #1e2630; background: #0e1218; padding: 10px 16px; }
+  #pose-label { font-size: 14px; margin: 0 0 8px; color: #cfe0f0; }
+  #bar-track { height: 5px; background: #1a222c; border-radius: 3px; overflow: hidden; }
+  #bar { height: 100%; width: 0; background: linear-gradient(90deg, #4fc3f7, #aed581); transition: width 80ms linear; }
+  #filmstrip { display: flex; gap: 6px; margin-top: 10px; overflow-x: auto; padding-bottom: 2px; }
+  #filmstrip figure { margin: 0; text-align: center; font-size: 10px; color: #8fa0b3; flex: 0 0 auto; }
+  #filmstrip img {
+    width: 64px; height: 85px; object-fit: cover; border-radius: 6px; opacity: 0.45;
+    border: 2px solid transparent; transition: opacity .15s, border-color .15s;
+  }
+  #filmstrip img.active { opacity: 1; border-color: #4fc3f7; }
+  #playpause {
+    margin-top: 10px; background: #1c2836; color: #e8eef5; border: 1px solid #2c3b4d;
+    border-radius: 8px; padding: 7px 14px; font-size: 13px; cursor: pointer;
+  }
+  #playpause:hover { background: #243446; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>8 mouvements des 8 premières secondes — mannequin 3D</h1>
+    <span class="src">source : vidéo 9gag avW07bO · inspiré de dance-hips-movement-3D-comparison · 1 pose / seconde, boucle de 8 s</span>
+    <span id="seconde">Seconde 1 / 8</span>
+  </header>
+  <canvas id="scene"></canvas>
+  <footer>
+    <p id="pose-label"></p>
+    <div id="bar-track"><div id="bar"></div></div>
+    <div id="filmstrip">
+      <figure><img src="frames/f01.png" alt="t=0s" /><figcaption>0 s</figcaption></figure>
+      <figure><img src="frames/f02.png" alt="t=1s" /><figcaption>1 s</figcaption></figure>
+      <figure><img src="frames/f03.png" alt="t=2s" /><figcaption>2 s</figcaption></figure>
+      <figure><img src="frames/f04.png" alt="t=3s" /><figcaption>3 s</figcaption></figure>
+      <figure><img src="frames/f05.png" alt="t=4s" /><figcaption>4 s</figcaption></figure>
+      <figure><img src="frames/f06.png" alt="t=5s" /><figcaption>5 s</figcaption></figure>
+      <figure><img src="frames/f07.png" alt="t=6s" /><figcaption>6 s</figcaption></figure>
+      <figure><img src="frames/f08.png" alt="t=7s" /><figcaption>7 s</figcaption></figure>
+    </div>
+    <button id="playpause">⏸ Pause</button>
+  </footer>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
